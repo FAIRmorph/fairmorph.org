@@ -57,8 +57,8 @@ A revised definition never silently changes the original observations or an earl
 
 ## Three components
 
-- **[Engine](/engine/)** — the Python core: imports, transformations, versioned decisions and verifiable runs. Usable on its own.
-- **[Workbench](/workbench/)** — the desktop app (Svelte, Tauri) on top of the Engine, for Windows and Linux. macOS is not part of the MVP.
+- **[Engine](/engine/)** — the Python core: imports, transformations, versioned decisions and verifiable runs. Usable on its own on Linux, Windows and macOS.
+- **[Workbench](/workbench/)** — the desktop app (Svelte, Tauri) on top of the Engine, for Windows and Linux. A macOS desktop app is not part of the MVP.
 - **[Validations](/validations/)** — an independent, reproducible test of the Engine with a public Antarctic seal census. Integrity and content checks pass.
 
 Architecture, standards and the role of Frictionless are described on the [technical page (German)](/guide/prototype-fund-technical/).

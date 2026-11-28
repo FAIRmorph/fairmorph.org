@@ -73,7 +73,7 @@ Ein vollständiges Beispiel vom Import bis zum geprüften Lauf zeigt die [Anleit
 | **Fachliche Entscheidungen** | Demonstriert | Versionierte Felddefinitionen, Zuordnungen und ausdrückliche Bestätigungen, gebunden an Verarbeitungsläufe. |
 | **Prüfbarkeit** | Demonstriert | Jeder RUN dokumentiert Eingaben, Konfiguration, Ergebnisse und Prüfsummen; Integritätsprüfungen erkennen Veränderungen. |
 | **Desktop** | Demonstriert | Projekte anlegen, Quellen importieren, Pipelines ausführen, Ergebnisse und Integrität prüfen. |
-| **Distribution** | Demonstriert | Automatisierte Builds für Windows und Linux mit integrierter Engine ([v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1)). macOS ist nicht Teil des MVP. |
+| **Distribution** | Demonstriert | Automatisierte Builds für Windows und Linux mit integrierter Engine ([v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1)); die Engine wird zusätzlich unter macOS automatisch getestet. Eine Desktop-App für macOS ist nicht Teil des MVP. |
 | **Exporte** | Teilweise | Data Package aus einem geprüften RUN; getrennte Adapter für EML und Darwin Core Archive. |
 
 **Test mit realen Daten:** Ein eigenständiges Validierungsprojekt verarbeitet die öffentliche CS-PHOC-Robbenzählung mit der Engine und vergleicht das Ergebnis unabhängig mit den Originaldaten. Integritäts- und Inhaltsprüfung sind bestanden; der Test läuft automatisch in der CI und lässt sich vollständig reproduzieren. [Ergebnis und Reproduktion](/validations/).
