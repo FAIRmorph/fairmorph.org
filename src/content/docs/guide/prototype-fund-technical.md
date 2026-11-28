@@ -99,4 +99,4 @@ Technische Prüfungen ersetzen keine wissenschaftliche Freigabe – die bleibt b
 
 ## Open Source und Qualität
 
-Engine, Workbench und diese Website stehen unter der **MIT-Lizenz**, das Validierungsprojekt unter **Apache 2.0**. Automatisierte Tests laufen bei jedem Pull Request in GitHub Actions. Quellcode, Tests, Installationsanleitungen und Datenverträge: [Engine](https://github.com/FAIRmorph/fairmorph-engine), [Workbench](https://github.com/FAIRmorph/fairmorph-workbench), [Validierungen](https://github.com/FAIRmorph/fairmorph-validations).
+Alle Bestandteile – Engine, Workbench, Validierungen und diese Website – stehen unter der **Apache-Lizenz 2.0**. Automatisierte Tests laufen bei jedem Pull Request in GitHub Actions. Quellcode, Tests, Installationsanleitungen und Datenverträge: [Engine](https://github.com/FAIRmorph/fairmorph-engine), [Workbench](https://github.com/FAIRmorph/fairmorph-workbench), [Validierungen](https://github.com/FAIRmorph/fairmorph-validations).

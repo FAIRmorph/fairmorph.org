@@ -96,6 +96,6 @@ Bedienungstests mit Forschenden sind fester Teil der Förderphase (August und Ok
 
 ## Offene Entwicklung
 
-Alle Bestandteile sind freie Software in öffentlichen Repositories: [Engine](https://github.com/FAIRmorph/fairmorph-engine) und [Workbench](https://github.com/FAIRmorph/fairmorph-workbench) unter MIT-Lizenz, [Validierungen](https://github.com/FAIRmorph/fairmorph-validations) unter Apache 2.0.
+Alle Bestandteile sind freie Software in öffentlichen Repositories: [Engine](https://github.com/FAIRmorph/fairmorph-engine), [Workbench](https://github.com/FAIRmorph/fairmorph-workbench) und [Validierungen](https://github.com/FAIRmorph/fairmorph-validations) stehen unter der Apache-Lizenz 2.0.
 
 **Wie FAIRmorph entwickelt wird:** Maintainer ist Titus Keuler. Code und Dokumentation entstehen mit KI-Unterstützung (Claude); jede Änderung wird vom Maintainer geprüft und freigegeben. Fachliche Bedeutungen – Feldinhalte, Null oder fehlender Wert, Zuordnungen – entscheiden immer Menschen. FAIRmorph selbst nutzt keine KI, um Daten zu interpretieren.
