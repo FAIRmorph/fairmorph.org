@@ -1,77 +1,81 @@
 ---
-title: Concept and scope
-description: FAIRmorph's research rationale, scientific safeguards, reproducibility design and current prototype limits.
+title: Concept and background
+description: Why ecological research data are hard to reuse, how FAIRmorph approaches the problem, which principles guide it and what the demonstrator shows today.
 ---
 
-**FAIRmorph aims to make ecological data easier to prepare, understand and reuse.** Researchers often need to combine observations, clarify ambiguous fields, check changes and document methods before others can confidently use their data.
+**FAIRmorph helps ecological researchers explain their data once — and turn raw field data into documented, checked and reusable data packages.** It is open-source desktop software that runs on the researcher's own computer.
 
-The intended **guided, no-code desktop workflow** would make those tasks easier without taking scientific interpretation away from researchers. The Python Engine already preserves source evidence and supports explicit, verifiable processing; the Workbench currently exposes a narrower technical interface. **The full guided experience remains a development goal.**
-
-:::caution[Prototype Fund (Germany) — experimental research prototype]
-FAIRmorph was developed **solely to prepare an application to Germany's [Prototype Fund](https://prototypefund.de/)**; no grant, selection or endorsement is claimed. This is **not production-ready software**. For the concrete proposal, current evidence and six-month plan, visit the **[Prototype Fund application (German)](/guide/prototype-fund/)**.
+:::caution[Proof of concept]
+FAIRmorph is a demonstrator built to prepare an application to Germany's [Prototype Fund](https://prototypefund.de/). It is not production-ready software. Plan and milestones: [Prototype Fund application (German)](/guide/prototype-fund/).
 :::
 
-## Research evidence: the FAIR implementation gap
+## Why ecological data are hard to reuse
 
-**FAIR data need more than publicly accessible files:** meaningful descriptions, context and reproducible preparation matter too. The studies below inform FAIRmorph's priorities; **they are not tests of FAIRmorph**.
+Publishing a table is not enough. Others can only reuse observations if they understand what each field means, which unit and method were used, whether an empty cell means "zero" or "not recorded" and what has already been changed. The studies below shape FAIRmorph's priorities; they are not tests of FAIRmorph.
 
-- **Turning principles into practice.** [Wilkinson et al. (2016)](https://doi.org/10.1038/sdata.2016.18) introduce Findable, Accessible, Interoperable and Reusable principles. [Jantzen & Vriend (2026)](https://doi.org/10.1016/j.ecoinf.2026.103712) discuss challenges in turning them into actionable ecological data-management steps.
-- **Archiving does not guarantee reuse.** [Roche et al. (2015)](https://doi.org/10.1371/journal.pbio.1002295) examined **100 ecology/evolution datasets**: **56% were incomplete**, and **64% had limitations partly or fully preventing reuse**. These figures describe that sample and period—not all ecological datasets today. An [assessment of 362 datasets (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9114975/) also describes persistent reuse barriers.
-- **Curation takes time, skills and institutional support.** [*Affording reusable data* (2025)](https://doi.org/10.1038/s41597-025-04565-0) examines the resources required for reusable data; [Gomes et al. (2022)](https://doi.org/10.1098/rspb.2022.1113) discuss knowledge, incentives and sharing concerns. Software alone cannot solve these issues.
-- **Workflows also need to be reusable.** [Wilkinson et al. (2016)](https://doi.org/10.1038/sdata.2016.18) include research workflows among FAIR-related objects; [FAIR computational workflow recommendations (2025)](https://doi.org/10.1038/s41597-025-04451-9) stress documenting and reproducing processing.
+- **Archiving does not guarantee reuse.** [Roche et al. (2015)](https://doi.org/10.1371/journal.pbio.1002295) examined 100 archived ecology and evolution datasets; for 64 %, reuse was partly or fully prevented.
+- **Principles are hard to put into practice.** [Wilkinson et al. (2016)](https://doi.org/10.1038/sdata.2016.18) define the FAIR principles — findable, accessible, interoperable, reusable. [Jantzen & Vriend (2026)](https://doi.org/10.1016/j.ecoinf.2026.103712) show how difficult it remains to turn them into concrete steps in ecological data management.
+- **Curation takes time and skills.** [*Affording reusable data* (2025)](https://doi.org/10.1038/s41597-025-04565-0) and [Gomes et al. (2022)](https://doi.org/10.1098/rspb.2022.1113) describe the resources, knowledge and incentives reusable data require.
+- **Processing must be reusable too.** [FAIR computational workflow recommendations (2025)](https://doi.org/10.1038/s41597-025-04451-9) stress documenting and reproducing how data were processed.
 
-**Design implication:** FAIRmorph focuses on source preservation, understandable scientific descriptions, human-reviewed choices and repeatable transformations **before** formats and repository destinations. Publication acceptance remains a separate decision.
+Good tools exist for single steps. What is missing is a connected path: understand the data, clarify their meaning, clean and combine them, check the result and document it for others.
 
-## Supporting scientific meaning without guessing
+## The idea: explain your data once
 
-A column called `count` is not necessarily a population estimate or an individual `Occurrence`. A blank cell is not a recorded zero. Meaning depends on units, sampling methods and context—not on automated guesses from field names.
+Instead of writing scripts or configuration files, researchers answer plain, domain-specific questions:
 
-The Engine already supports versioned field definitions, mapping contracts and explicit review records. Planned Workbench interviews will guide researchers through these choices in accessible language. **Technical verification cannot establish a correct ecological interpretation or scientific publication approval.**
+> *The column `count` contains empty cells and zeros. What does an empty cell mean?*
+> Not counted — value unknown · Counted, no animals seen · Not applicable
+
+Each answer becomes a **versioned decision**. FAIRmorph applies these decisions, checks the result, records every step and prepares standard data packages. When a new survey arrives, the same decisions are reused — and every result can be traced back to the sources and decisions that produced it.
+
+## Principles
+
+- **Researchers decide meaning.** FAIRmorph never guesses scientific meaning from field names. A blank is not a zero. Technical checks are not scientific approval.
+- **Originals stay untouched.** Imported files are stored byte for byte and identified by checksums.
+- **Every result is traceable.** Each processing run records its inputs, configuration, decisions and checksums.
+- **Local first.** No account, no cloud service, no telemetry. Data leave the computer only through an explicit export.
+- **Open standards.** FAIRmorph builds on Frictionless Data Package, Darwin Core Archive, EML and GeoJSON and complements tools such as OpenRefine, the Open Data Editor and GBIF IPT. See [where FAIRmorph fits](/#where-fairmorph-fits).
 
 ## Transparent, versioned and reproducible by design
 
-A curated result should identify which sources, definitions and decisions produced it. The current Engine keeps this evidence separately from the original data:
-
-| What remains traceable | Current Engine mechanism | Why it helps researchers and data stewards |
+| What stays traceable | How FAIRmorph keeps it | Status |
 | --- | --- | --- |
-| **Original data** | Imported source bytes are preserved as immutable, content-addressed objects with source identities and checksums. | Researchers can return to the original observations and distinguish them from derived tables. |
-| **Scientific field descriptions** | Source-field meanings, units and interpretation evidence are managed through versioned `SourceFieldDefinition` revisions. | A collaborator can see which definition a dataset or mapping refers to, instead of relying on an ambiguous column name. |
-| **Mapping and review decisions** | Mapping profiles describe intended transformations and missing/zero-value rules; review and approval actions are explicit and revision-bound. | Decisions can be examined and revised deliberately. Storing a draft is not the same as scientific approval. |
-| **Processing RUNs** | Completed RUNs retain source/configuration snapshots, artifact manifests, hashes and verification evidence; generic pipelines record step-level information and selected value-change evidence. | Teams can identify the inputs and configuration for a particular result and check its technical integrity when preparing updates. |
+| **Original data** | Stored unchanged and identified by SHA-256 checksums, separate from all derived tables. | Demonstrated |
+| **Field meanings** | Meanings, units and interpretation notes are stored as versioned field definitions instead of relying on column names. | Demonstrated |
+| **Decisions** | Mappings and rules for zero and missing values are explicit, versioned and confirmed by a person. | Demonstrated |
+| **Processing runs (RUNs)** | Each run keeps snapshots of its inputs and configuration, result checksums and verification evidence. | Demonstrated |
+| **Guided questions** | Researchers record these decisions through questions in the desktop app instead of configuration files. | Planned |
 
-For example, a revised species-count definition can be recorded **without silently changing source observations or rewriting an earlier RUN**. Later processing can explicitly refer to the applicable revisions.
+A revised definition never silently changes the original observations or an earlier run; later runs explicitly refer to the revision they used. The audit does not record every single cell change on every processing path. Details: [data contracts](/engine/docs/data-contracts/) and [scope and development policy](/engine/docs/scope-and-development/).
 
-**Limits:** RUN audit coverage differs by processing path; it is **not a complete cell-by-cell history** of every transformation. Checksums and verification prove defined technical integrity properties, not biological correctness or publication approval. Details: [Engine data contracts](/engine/docs/data-contracts/) and [scope policy](/engine/docs/scope-and-development/).
+## Who it is for
 
-## Three complementary repositories
+- **Ecological and biodiversity researchers** who want to prepare their own observation data without programming.
+- **Monitoring and citizen-science projects** that process new observations regularly with the same rules.
+- **Research data stewards and developers** who embed the Engine in their own workflows via command line or Python.
 
-**[Engine](/engine/)** implements source preservation, decision contracts, pipelines and verifiable RUNs. **[Workbench](/workbench/)** provides the local Svelte/Tauri user interface; it is not a separate scientific approval authority. **[Validations](/validations/)** independently audits specific real-data cases against original values, without exercising the full desktop workflow.
+## Three components
 
-FAIRmorph reuses FOSS infrastructure such as Polars and Tauri instead of replacing established table-processing systems. The [technical application annex](/guide/prototype-fund-technical/) explains the architecture, Frictionless's planned validation role and the different export standards. Neither Engine nor Workbench requires AI.
+- **[Engine](/engine/)** — the Python core: imports, transformations, versioned decisions and verifiable runs. Usable on its own.
+- **[Workbench](/workbench/)** — the desktop app (Svelte, Tauri) on top of the Engine, for Windows and Linux. macOS is not part of the MVP.
+- **[Validations](/validations/)** — an independent, reproducible test of the Engine with a public Antarctic seal census. Integrity and content checks pass.
 
-## The intended researcher journey
+Architecture, standards and the role of Frictionless are described on the [technical page (German)](/guide/prototype-fund-technical/).
 
-The planned journey runs from **unchanged source files** through explicit cleaning and combination, guided field interpretation, review of mappings and metadata, verifiable RUNs and documented reuse. Repeating the process for new surveys and preparing standards-based outputs are intended next steps—not evidence that the entire workflow is already in the GUI.
+## What the demonstrator shows — and what comes next
 
-Today the Engine covers import, selected transformations, versioning and verification, while the Workbench offers basic project, import and technical-pipeline operations. Guided scientific interviews and generic multi-format publishing remain to be implemented.
+**Demonstrated** means shown in the proof of concept and covered by tests — not ready for productive use.
 
-## Current evidence from real data
+- **Demonstrated:** unchanged originals, declarative transformations, versioned definitions and decisions, verifiable runs, a basic desktop workflow and the independent real-data test.
+- **Partial:** exports — a Data Package from a verified run and separate EML and Darwin Core Archive adapters.
+- **Planned:** guided questions in the desktop app, Frictionless validation, Excel and image-metadata import, exports from the app and usability tests with researchers.
 
-The [independent CS-PHOC test](/validations/docs/cs-phoc-reproduction-and-results/) checks pinned original ecological census data: **322 survey-window records**, **2,144 count records**, **16,940 recorded category values** (including **11,599 explicit zeros**) and **4,500 blank cells**. The Engine RUN is verified. Separate **dataset-specific** code produces Darwin Core Archive, PANGAEA-preparation TSV and GeoJSON **test outputs**, then independently audits the values against the source.
-
-This is **not** a population estimate, scientific approval or proof of generic Workbench exports. The automated test **does not exercise the Workbench UI**. Reproduction steps and full output counts belong in the [validation guide](/validations/docs/cs-phoc-reproduction-and-results/).
-
-## What the prototype demonstrates—and what comes next
-
-**Demonstrated:** unchanged sources, selected declarative transformations, versioned definitions and decisions, verified RUNs, basic desktop workflows and independent real-data checks. The [v0.1.1 release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1) includes built and smoke-tested Windows/Linux packages with a bundled Engine. Linux packages and portable Windows startup were manually tested; a brief [Windows console flash](https://github.com/FAIRmorph/fairmorph-workbench/issues/17) remains open.
-
-**Still planned or not verified:** complete guided scientific no-code workflows, broader ecological/GIS and media support, robust large-data/recovery operations, generic Workbench publication, full graphical acceptance testing, DOI assignment and publisher approval. The [Prototype Fund application](/guide/prototype-fund/) presents the six-month development plan and evidence boundaries.
-
-**For researchers**, the goal is less manual data preparation without surrendering scientific judgment. **For data stewards**, it is inspectable definitions and review history. **For future research teams**, it is easier interpretation and reproducible updates.
+**For researchers**, the goal is less manual preparation without giving up scientific judgment. **For data stewards**, it is inspectable definitions and review history. **For future users of the data**, it is easier interpretation and reproducible updates.
 
 ## Explore the documentation
 
-- [Prototype Fund application](/guide/prototype-fund/) — concrete evidence and six-month development plan (German).
-- [Engine](/engine/) and [Workbench user guide](/workbench/docs/user-guide/) — implemented processing and interface.
-- [Independent CS-PHOC validation](/validations/docs/cs-phoc-reproduction-and-results/) — reproducible real-data audit.
-- [Development installation](/guide/installation/) — prerequisites for contributors and testers.
+- [Prototype Fund application](/guide/prototype-fund/) and [technical implementation](/guide/prototype-fund-technical/) (German) — plan, milestones and evidence
+- [Installation](/guide/installation/) — try the desktop app or use the Engine on its own
+- [Engine](/engine/) and [Workbench user guide](/workbench/docs/user-guide/)
+- [Independent real-data validation](/validations/)

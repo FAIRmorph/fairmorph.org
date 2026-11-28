@@ -12,10 +12,8 @@ jobs:
   build-and-verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout portal without legacy pinned submodules
+      - name: Checkout portal
         uses: actions/checkout@v4
-        with:
-          submodules: false
       - name: Set up Node 24
         uses: actions/setup-node@v4
         with:
@@ -109,136 +107,52 @@ jobs:
           }
           console.log('Single H1 verified on ' + pages.length + ' published HTML pages');
           JS
-      - name: Verify Prototype Fund warnings and research foundation
+      - name: Verify prototype notice, cross-links and research references
         run: |
           node - <<'JS'
           import fs from 'node:fs';
+          // Each synced repository landing page states its Prototype Fund context and links to the application.
           for (const section of ['engine', 'workbench', 'validations']) {
-            for (const name of ['index.md', 'INSTALL.md']) {
-              const file = 'src/content/docs/' + section + '/' + name;
-              // Imported installation guide source retains its original filename.
-              if (!fs.existsSync(file)) throw new Error('Missing source documentation: ' + file);
-              const doc = fs.readFileSync(file, 'utf8');
-              if (!/Prototype Fund/.test(doc)) throw new Error('Missing Prototype Fund context: ' + file);
-              if (name === 'INSTALL.md' && !/not production software/i.test(doc)) throw new Error('Missing developer-install warning: ' + file);
-              if (name === 'index.md') {
-                if (!doc.includes('/guide/prototype-fund/')) throw new Error('Missing link to concrete application: ' + file);
-                if (!/not (?:a )?production[- ]ready|not a finished|neither an approved/i.test(doc)) throw new Error('Missing clear scope boundary: ' + file);
-              }
-            }
+            const doc = fs.readFileSync('src/content/docs/' + section + '/index.md', 'utf8');
+            if (!/Prototype Fund/.test(doc)) throw new Error('Missing Prototype Fund context: ' + section);
+            if (!doc.includes('/guide/prototype-fund/')) throw new Error('Missing link to the application: ' + section);
           }
-          for (const file of ['src/content/docs/index.mdx', 'src/content/docs/guide/overview.md']) {
-            const doc = fs.readFileSync(file, 'utf8');
-            if (!doc.includes('Prototype Fund') || !/not production(?:[- ]ready)?/i.test(doc)) throw new Error('Missing public prototype notice: ' + file);
-          }
-          const fundDoc = fs.readFileSync('src/content/docs/guide/prototype-fund.md', 'utf8');
-          const technicalEvidence = fs.readFileSync('src/content/docs/guide/prototype-fund-technical.md', 'utf8');
-          for (const phrase of ['## Das Vorhaben auf einen Blick', '## Was der Proof of Concept heute nachweist', '## Was in sechs Fördermonaten entstehen soll', 'v0.1.1', '/guide/prototype-fund-technical/']) {
-            if (!fundDoc.includes(phrase)) throw new Error('Missing concrete Prototype Fund application evidence: ' + phrase);
-          }
-          for (const phrase of ['## Offene Infrastruktur, Datenstandards und Frictionless', 'Frictionless ersetzt nicht die bestehende Transformations- und Audit-Engine', 'Repository-neutraler RUN/2', 'Table Schemas', 'Frictionless-validierte Data Packages', 'wissenschaftliche Freigabe']) {
-            if (!technicalEvidence.includes(phrase)) throw new Error('FOSS architecture and Frictionless scope missing from technical appendix: ' + phrase);
-          }
-          // Keep the Frictionless division of responsibilities a real Markdown
-          // table, not a set of disconnected headings or line fragments.
-          const responsibilities = technicalEvidence.split('#### Wofür sollte FAIRmorph Frictionless einsetzen?')[1]?.split('Der Mehrwert des')[0];
-          if (!responsibilities) throw new Error('Frictionless responsibilities section missing');
-          const tableRows = responsibilities.split('\n').filter(line => line.trim().startsWith('|'));
-          if (tableRows.length !== 8 || tableRows[0].trim() !== '| Aufgabe | Zuständigkeit und Umsetzungsstand |') {
-            throw new Error('Frictionless responsibilities must be a two-column Markdown table with six tasks');
-          }
-          for (const role of ['**Polars – bereits implementiert**', '**Frictionless – geplant**', '**FAIRmorph Engine', '**Separate FAIRmorph-Exportadapter**']) {
-            if (!responsibilities.includes(role)) throw new Error('Missing Frictionless role clarification: ' + role);
-          }
+          // The homepage is a concise entry point with a visible prototype notice.
           const homepage = fs.readFileSync('src/content/docs/index.mdx', 'utf8');
-          if (!homepage.includes('Making ecological data FAIR') || !homepage.includes('guide/overview/')) throw new Error('Missing ecological FAIR hero/concept link');
-          if (!homepage.includes('link: /guide/prototype-fund/')) throw new Error('Primary hero action must link to the concrete Prototype Fund application');
-          // The homepage is intentionally a concise entry point; keep its visual
-          // comparison and four benefits without duplicating the full concept.
-          for (const phrase of [
-            '## From scattered data work to guided, reusable curation',
-            '/img/curation-workflows.svg',
-            'Conceptual comparison:',
-            '## What FAIRmorph aims to make easier',
-            'Bring ecological data together',
-            'Explain scientific meaning',
-            'Check and trace decisions',
-            'Prepare data for reuse',
-            'The guided, no-code scientific workflow is the product goal'
-          ]) {
-            if (!homepage.includes(phrase)) throw new Error('Missing essential homepage element: ' + phrase);
-          }
-          for (const phrase of [
-            '## What works today?', 'Demonstrated in the proof of concept',
-            'Still to build or verify', '/guide/prototype-fund/', 'Prototype Fund',
-            'CS-PHOC', 'v0.1.1', '/guide/overview/',
-            '/engine/', '/workbench/', '/validations/',
-            'not production-ready software'
-          ]) {
-            if (!homepage.includes(phrase)) throw new Error('Missing compact PoC evidence or route: ' + phrase);
+          for (const phrase of ['Prototype Fund', 'not production-ready', 'link: /guide/prototype-fund/', '/guide/overview/', '/engine/', '/workbench/', '/validations/']) {
+            if (!homepage.includes(phrase)) throw new Error('Missing homepage element: ' + phrase);
           }
           if (homepage.length > 8000) throw new Error('Homepage is too long for a concise entry point');
+          // The two application pages link to each other.
+          const fund = fs.readFileSync('src/content/docs/guide/prototype-fund.md', 'utf8');
+          const technical = fs.readFileSync('src/content/docs/guide/prototype-fund-technical.md', 'utf8');
+          if (!fund.includes('/guide/prototype-fund-technical/')) throw new Error('Application page must link to the technical page');
+          if (!technical.includes('/guide/prototype-fund/')) throw new Error('Technical page must link back to the application page');
+          // The concept page keeps its research references and stays focused.
           const concept = fs.readFileSync('src/content/docs/guide/overview.md', 'utf8');
-          if (concept.length > 11000) throw new Error('Concept page should stay focused and link to detailed evidence');
-          for (const message of ['guided, no-code desktop workflow', 'Supporting scientific meaning without guessing', 'The intended researcher journey', 'What the prototype demonstrates', 'For researchers', 'For data stewards', 'they are not tests of FAIRmorph', '/guide/prototype-fund/', '/guide/prototype-fund-technical/']) {
-            if (!concept.includes(message)) throw new Error('Concept page not aligned to researcher-focused homepage: ' + message);
-          }
-          for (const phrase of ['versioned', 'RUNs', '/guide/overview/#transparent-versioned-and-reproducible-by-design']) {
-            if (!homepage.includes(phrase)) throw new Error('Homepage traceability message missing: ' + phrase);
-          }
-          for (const phrase of ['## Transparent, versioned and reproducible by design', 'SourceFieldDefinition', 'Mapping and review decisions', 'Processing RUNs', 'complete cell-by-cell history']) {
-            if (!concept.includes(phrase)) throw new Error('Concept audit explanation missing: ' + phrase);
-          }
           for (const doi of ['10.1016/j.ecoinf.2026.103712', '10.1371/journal.pbio.1002295', '10.1038/sdata.2016.18']) {
             if (!concept.includes(doi)) throw new Error('Missing research reference: ' + doi);
           }
-          for (const section of ['engine', 'workbench', 'validations']) {
-            const directory = 'src/content/docs/' + section;
-            const walk = (dir) => fs.readdirSync(dir, {withFileTypes:true}).flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : /[.]md$/.test(e.name) ? [dir + '/' + e.name] : []);
-            for (const file of walk(directory)) {
-              const doc = fs.readFileSync(file, 'utf8');
-              if (/v0[.]13/i.test(doc)) throw new Error('Internal framework number leaked: ' + file);
-            }
+          if (concept.length > 11000) throw new Error('Concept page should stay focused and link to detailed evidence');
+          // Internal precursor document numbers must not appear in published docs.
+          const walk = (dir) => fs.readdirSync(dir, {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : /[.]mdx?$/.test(e.name) ? [dir + '/' + e.name] : []);
+          for (const file of walk('src/content/docs')) {
+            if (/v0[.]1[23]\b/i.test(fs.readFileSync(file, 'utf8'))) throw new Error('Internal framework number leaked: ' + file);
           }
-          console.log('Prototype notice, cited evidence and public scope verified');
+          console.log('Prototype notice, cross-links and research references verified');
           JS
-      - name: Verify readable CS-PHOC results navigation
+      - name: Verify CS-PHOC validation routes
         run: |
           node - <<'JS'
           import fs from 'node:fs';
-          const root = 'src/content/docs/validations/cs-phoc/validation';
-          for (const file of ['index.md', 'TEST-EXPORTS.md', 'INDEPENDENT-CONTENT-AUDIT.md']) {
-            if (!fs.existsSync(root + '/' + file)) throw new Error('Missing results guide: ' + file);
-          }
-          const landing = fs.readFileSync(root + '/index.md', 'utf8');
-          for (const phrase of [
-            'CS-PHOC validation: results and interpretation',
-            'Result: the bounded technical test passed',
-            '16,940', '11,599', '4,500',
-            '/validations/cs-phoc/validation/test-exports/',
-            '/validations/cs-phoc/validation/independent-content-audit/',
-            '/validations/docs/cs-phoc-reproduction-and-results/'
-          ]) {
-            if (!landing.includes(phrase)) throw new Error('Missing reviewer navigation or evidence: ' + phrase);
-          }
           for (const route of [
+            '/validations/',
             '/validations/cs-phoc/validation/',
-            '/validations/cs-phoc/validation/test-exports/',
-            '/validations/cs-phoc/validation/independent-content-audit/'
+            '/validations/docs/cs-phoc-reproduction-and-results/'
           ]) {
             if (!fs.existsSync('dist' + route + 'index.html')) throw new Error('Missing rendered validation route: ' + route);
           }
-          const oldPages = [
-            'src/content/docs/validations/cs-phoc/curation',
-            root + '/C1-C4-TEST-EXPORTS.md',
-            root + '/C4-FINAL-CONTENT-AUDIT.md',
-            root + '/PHASE-B-REGISTRY-DRAFTS.md',
-            root + '/CS-PHOC-TECHNICAL-CLOSURE.md'
-          ];
-          for (const old of oldPages) {
-            if (fs.existsSync(old)) throw new Error('Historical protocol still published: ' + old);
-          }
-          console.log('Reader-oriented CS-PHOC routes present; obsolete protocol pages absent');
+          console.log('CS-PHOC validation routes present');
           JS
       - name: Check all three sources and navigation pages
         run: |

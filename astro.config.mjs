@@ -19,7 +19,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'FAIRmorph',
-      description: 'FAIRmorph project, Engine, Workbench and independently reproduced validation documentation', 
+      description: 'Open-source desktop software that guides ecological researchers from raw field data to documented, checked and reusable data packages.',
       customCss: [
         'katex/dist/katex.min.css',
       ],
@@ -37,7 +37,8 @@ export default defineConfig({
           label: 'Project',
           items: [
             { label: 'Prototype Fund application (DE)', slug: 'guide/prototype-fund' },
-            { label: 'Concept and status', slug: 'guide/overview' },
+            { label: 'Technical implementation (DE)', slug: 'guide/prototype-fund-technical' },
+            { label: 'Concept and background', slug: 'guide/overview' },
             { label: 'Installation and development', slug: 'guide/installation' },
           ],
         },

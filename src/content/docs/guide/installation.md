@@ -1,33 +1,61 @@
 ---
 title: Installation and development
-description: Practical setup for the FAIRmorph Engine, desktop Workbench and automatically synchronized documentation portal.
+description: Try the FAIRmorph desktop app, use the Engine on its own, reproduce the real-data validation or set up a development environment.
 ---
 
-**Prototype Fund (Germany) proof of concept — not production-ready software.** This project is experimental and its Engine and Workbench are currently installed from development source.
+**FAIRmorph is a demonstrator** built for an application to Germany's Prototype Fund. You can install and try it, but it is not ready for productive use. It runs on **Windows and Linux**; macOS is not part of the MVP.
 
-FAIRmorph currently consists of **separate source repositories**, not a single ready-to-install scientific publication product. The Python Engine can be used independently, while the desktop Workbench requires the Engine during development. The validation scripts provide a reproducible real-data proof of concept.
+## Try the desktop app
 
-## FAIRmorph Engine
+Download a package from the [Workbench v0.1.1 pre-release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1). The Engine is bundled — you do not need Python. The file names carry the internal package version 0.1.0.
 
-Requires **Python 3.11 or later**. Clone the public Engine repository and install it in a virtual environment:
+| System | File | First start |
+| --- | --- | --- |
+| **Windows** (installer) | `FAIRmorph.Workbench_0.1.0_x64-setup.exe` | Installs for the current user, no admin rights needed. The package is not code-signed, so Windows SmartScreen may warn: choose *More info → Run anyway*. |
+| **Windows** (portable) | `FAIRmorph-Workbench-windows-portable.zip` | Unzip and start `fairmorph-workbench.exe`. Same SmartScreen note. |
+| **Linux** (Debian, Ubuntu) | `FAIRmorph.Workbench_0.1.0_amd64.deb` | `sudo apt install ./FAIRmorph.Workbench_0.1.0_amd64.deb` |
+| **Linux** (other) | `FAIRmorph.Workbench_0.1.0_amd64.AppImage` | `chmod +x FAIRmorph.Workbench_0.1.0_amd64.AppImage`, then start it. |
+
+**First steps:** create a new project, import two small CSV files, run a technical pipeline and verify the project. The [Workbench user guide](/workbench/docs/user-guide/#2-create-a-project-and-import-unchanged-source-files) walks you through it from step 2 with example files.
+
+**Your data:** the app works offline and needs no account. A project is a folder you choose; your original files are copied into it unchanged and are never modified. Known issue on Windows: a [console window can flash briefly](https://github.com/FAIRmorph/fairmorph-workbench/issues/17) at start.
+
+## Use the Engine without the desktop app
+
+The Engine is a Python package with a command-line interface and a Python API — for data stewards and developers who want to use FAIRmorph in their own workflows. It requires **Python 3.11 or later**:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install "git+https://github.com/FAIRmorph/fairmorph-engine.git"
+fairmorph-engine --help
+fairmorph-engine handshake       # prints Engine and contract versions
+```
+
+Next: the [first complete example](/engine/docs/user-guide/) — import a CSV, approve a mapping, run and verify a RUN, export a Data Package — and the [CLI and Python API reference](/engine/docs/api-reference/). Platform notes: [Engine installation](/engine/install/).
+
+## Reproduce the real-data validation
+
+The [validation](/validations/) runs the Engine on the public CS-PHOC Antarctic seal census and audits the result independently against the original data. The [reproduction guide](/validations/docs/cs-phoc-reproduction-and-results/) lists the pinned versions and every command.
+
+## Develop FAIRmorph
+
+Contributions are welcome — please read the [contribution guide](https://github.com/FAIRmorph/.github/blob/main/CONTRIBUTING.md) first.
+
+### Engine
 
 ```bash
 git clone https://github.com/FAIRmorph/fairmorph-engine.git
 cd fairmorph-engine
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
-fairmorph-engine --help
-fairmorph-engine handshake
+pytest
 ```
 
-On Windows PowerShell, activate `.venv\Scripts\Activate.ps1` instead. Continue with the [Engine installation instructions](/engine/install/) and the [first complete example](/engine/docs/user-guide/).
+### Workbench
 
-## FAIRmorph Workbench
-
-The Workbench is a **Svelte 5 / Tauri 2** desktop proof of concept. Development requires Node.js 22+, pnpm, Rust/Cargo, the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/) and a compatible locally installed FAIRmorph Engine.
-
-Clone the Workbench as a **sibling directory** of the Engine:
+Requires Node.js 22+, pnpm, Rust/Cargo and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your system. Clone the Workbench **next to** the Engine checkout above, so that it finds the Engine in `../fairmorph-engine/.venv`:
 
 ```bash
 git clone https://github.com/FAIRmorph/fairmorph-workbench.git
@@ -37,38 +65,17 @@ pnpm check
 pnpm tauri dev
 ```
 
-When the Engine virtual environment is not in the expected sibling directory, set `FAIRMORPH_ENGINE_PYTHON` to its Python executable before launching Tauri. Follow the [Workbench user guide](/workbench/docs/user-guide/) for a full synthetic two-file example. Some existing UI labels are still German; the English guide quotes them for navigation.
+If the Engine lives elsewhere, set `FAIRMORPH_ENGINE_PYTHON` to the Python executable of its environment. Some UI labels are still German. Details: [Workbench installation](/workbench/install/).
 
-A locally runnable development UI **does not** imply that a release installer or full field-semantic/publication workflow has been completed.
+### This website
 
-## Independently reproduce the real-data validation
-
-The [CS-PHOC validation guide](/validations/docs/cs-phoc-reproduction-and-results/) pins the external original research data and an Engine revision, then guides you through import, a verified technical RUN, **dataset-specific** test exports, and an independent content audit. It also explains which conclusions the audit does and does not support.
-
-These files and tests are **not** an automated Workbench UI demonstration.
-
-## Develop or preview this documentation portal
-
-This portal uses Astro Starlight. It **fetches the latest Markdown from Engine, Workbench and Validations on every local build** and deploys updated documentation when an upstream Markdown change lands on `main` and triggers an authenticated GitHub Actions dispatch.
-
-Requirements: **Node.js 24+, npm and Git**.
+The site uses Astro Starlight. Requirements: Node.js 24+, npm and Git.
 
 ```bash
 git clone https://github.com/FAIRmorph/fairmorph.org.git
 cd fairmorph.org
 npm ci
-npm run dev
+npm run dev                      # http://localhost:4321/
 ```
 
-For upstream-triggered deployment, Engine and Workbench each use a GitHub Actions workflow that generates a short-lived GitHub App token from existing repository secrets and sends `code-updated`. The validations repository uses an independent validation CI; its automatic documentation-dispatch integration is not yet enabled. There is no scheduled polling fallback. See the [portal README](https://github.com/FAIRmorph/fairmorph.org#automatic-documentation-updates).
-
-The development server runs locally (typically `http://localhost:4321/`). `npm run dev` and `npm run build` both trigger `npm run sync`, which fetches the latest published Markdown from each upstream `main` branch.
-
-```bash
-npm run sync
-npm run build
-```
-
-The site has its own concept/installation pages. These are **not** overwritten by the synchronizer, and the main project landing page is managed separately.
-
-For details on CI triggers, source provenance and manual refresh, see the [documentation portal repository](https://github.com/FAIRmorph/fairmorph.org).
+Before every `dev` or `build`, the site fetches the current documentation of Engine, Workbench and Validations from their `main` branches (`npm run sync`). For a production build use `npm run build`, then `npm run preview`. Details: [website repository](https://github.com/FAIRmorph/fairmorph.org).

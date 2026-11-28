@@ -1,69 +1,101 @@
 ---
 title: "FAIRmorph – Forschungsdaten für die Nachnutzung vorbereiten"
-description: "Warum ökologische Forschungsdaten trotz vorhandener Werkzeuge schwer nachnutzbar bleiben und wie FAIRmorph die Aufbereitung erleichtern soll."
+description: "Wie FAIRmorph Forschende lokal und ohne Programmierung von ökologischen Rohdaten zu geprüften, nachnutzbaren Datenpaketen führen soll – Stand des Proof of Concept und Plan für sechs Fördermonate."
 ---
 
 **Weniger Aufwand bei der Datenaufbereitung. Mehr Klarheit darüber, was Daten bedeuten und wie sie verarbeitet wurden.**
 
-[Technische Umsetzung und überprüfbare Nachweise](/guide/prototype-fund-technical/)
+FAIRmorph bewirbt sich beim [Prototype Fund](https://prototypefund.de/). Der bestehende Proof of Concept wurde zur Vorbereitung der Bewerbung entwickelt; eine Förderung ist nicht bewilligt. Details zur Technik: [Technische Umsetzung und Nachweise](/guide/prototype-fund-technical/).
 
-FAIRmorph ist ein Open-Source-Projekt, das Forschende bei der Aufbereitung ökologischer Forschungsdaten unterstützen soll – von vorhandenen Rohdaten bis zu dokumentierten, geprüften Ergebnissen.
+## Das Vorhaben auf einen Blick
 
-## 1. Die Daten sind da. Aber lassen sie sich auch wiederverwenden?
+- **Was:** Open-Source-Software, die Forschende mit verständlichen Fragen durch die Aufbereitung ökologischer Rohdaten führt und daraus nachvollziehbare, standardisierte Datenpakete erzeugt.
+- **Für wen:** Forschende in Ökologie und Biodiversitätsforschung, Monitoring- und Citizen-Science-Projekte sowie Forschungsdatenmanagement.
+- **Wie:** eine lokale Desktop-Anwendung (Workbench) und ein eigenständig nutzbarer Python-Kern (Engine). Alles läuft auf dem eigenen Rechner – offline, ohne Konto, ohne Telemetrie.
+- **Ergebnis der Förderung:** eine dokumentierte Open-Source-Beta für Windows und Linux, getestet mit Forschenden und realen Daten.
 
-Jahrelang werden Arten gezählt, Lebensräume beobachtet und Umweltbedingungen erfasst. Die Ergebnisse stecken in Tabellen, Dateien und Datenbanken. Doch wenn andere Forschende diese Daten später für neue Fragestellungen nutzen möchten, beginnt häufig eine aufwendige Suche nach ihrer Bedeutung.
+## 1. Die Daten sind da. Aber lassen sie sich wiederverwenden?
 
-Welche Einheit wurde verwendet? Steht eine Null für „nicht beobachtet“ oder für einen fehlenden Wert? Welche Bezeichnungen meinen dasselbe? Und welche Änderungen wurden bereits an den Daten vorgenommen?
+Arten werden gezählt, Lebensräume beobachtet, Umweltbedingungen gemessen. Wer diese Daten später für neue Fragen nutzen will, muss ihre Bedeutung rekonstruieren: Welche Einheit wurde verwendet? Steht eine leere Zelle für „nicht erfasst“ oder für „keine Tiere“? Welche Bezeichnungen meinen dasselbe? Was wurde bereits verändert?
 
-Solche Fragen lassen sich nicht immer durch Software allein beantworten. Oft braucht es Fachwissen, zusätzliche Dokumentation und viele manuelle Arbeitsschritte.
+- **[Roche et al. (2015)](https://doi.org/10.1371/journal.pbio.1002295)** untersuchten 100 archivierte ökologische und evolutionsbiologische Datensätze: Bei 64 % war die Nachnutzung teilweise oder vollständig verhindert.
+- **[Jantzen & Vriend (2026)](https://doi.org/10.1016/j.ecoinf.2026.103712)** beschreiben, dass die praktische Umsetzung der FAIR-Prinzipien trotz vieler Standards und Werkzeuge schwierig bleibt.
 
-**Das Problem ist wissenschaftlich gut dokumentiert:**
+Für einzelne Schritte gibt es gute Werkzeuge. Schwierig bleibt der ganze Weg: Daten verstehen, fachlich klären, bereinigen, prüfen und für andere verständlich dokumentieren.
 
-- **[Roche et al. (2015)](https://doi.org/10.1371/journal.pbio.1002295)** untersuchten 100 archivierte ökologische und evolutionsbiologische Datensätze. Bei 64 % war die Nachnutzung teilweise oder vollständig verhindert – obwohl die Daten bereits veröffentlicht waren.
-- **[Jantzen & Vriend (2026)](https://doi.org/10.1016/j.ecoinf.2026.103712)** beschreiben, dass die praktische Aufbereitung trotz zahlreicher verfügbarer Standards, Werkzeuge und Anleitungen schwierig bleibt. Forschende müssen die FAIR-Prinzipien in konkrete Arbeitsschritte übersetzen und passende Hilfsmittel finden und kombinieren.
+## 2. Ein geführter Weg von den Rohdaten zum geprüften Datenpaket
 
-Für einzelne Aufgaben gibt es bereits leistungsfähige Lösungen. Schwieriger bleibt der gesamte Weg: Daten verstehen, fachlich klären, bereinigen, prüfen und für andere verständlich dokumentieren.
+So soll die Arbeit mit FAIRmorph am Ende der Förderung aussehen. Was davon heute schon funktioniert, zeigt der [Stand des Demonstrators](#was-der-demonstrator-zeigt).
 
-**Die Folge:** Wertvolle Forschungsdaten können schwer vergleichbar oder nur mit großem Zusatzaufwand nutzbar sein. Das erschwert neue Auswertungen, langfristige Beobachtungen und die gemeinsame Nutzung wissenschaftlicher Erkenntnisse.
+1. **Dateien öffnen.** Eine Forscherin öffnet ihre Tabellen in der Desktop-Anwendung. Die Originaldateien bleiben unverändert; Prüfsummen machen jede Abweichung sichtbar.
+2. **Fragen beantworten.** Statt Skripte oder Konfigurationsdateien zu schreiben, beantwortet sie verständliche Fragen, zum Beispiel:
 
-## 2. FAIRmorph: Ein geführter Weg von den Rohdaten zum geprüften Ergebnis
+   > *Die Spalte „count“ enthält leere Zellen und Nullen. Was bedeutet eine leere Zelle?*
+   > Nicht gezählt – Wert unbekannt · Gezählt, keine Tiere gesehen · Nicht zutreffend
 
-FAIRmorph soll diese Arbeit vereinfachen, ohne wissenschaftliche Entscheidungen der Software zu überlassen.
+   Ihre Antworten werden als versionierte Entscheidungen gespeichert und bei neuen Erhebungen wiederverwendet. Die Software rät nicht – fachliche Entscheidungen trifft immer die Forscherin.
+3. **Bildmetadaten nutzen.** Aufnahmezeit und Standort aus Fotos werden ausgelesen und mit Beobachtungen verknüpft. Ausgelesene Werte bleiben von bestätigten Angaben unterscheidbar.
+4. **Verarbeiten und prüfen.** FAIRmorph wendet die Entscheidungen an, prüft das Ergebnis und dokumentiert jeden Schritt. So lässt sich jedes Ergebnis später nachvollziehen und erneut erzeugen.
+5. **Datenpakete erzeugen.** Am Ende stehen standardisierte Pakete: Frictionless Data Package, Darwin Core Archive (z. B. für GBIF), EML-Metadaten und GeoJSON.
 
-**So soll die Arbeit mit FAIRmorph aussehen:**
+## 3. Datensparsam und lokal
 
-Eine Forscherin öffnet ihre vorhandenen Datendateien in einer lokalen Desktop-Anwendung. Die Originaldateien bleiben unverändert erhalten.
+- **Die Daten bleiben auf dem eigenen Rechner.** Kein Konto, kein Cloud-Dienst, keine Telemetrie, keine Update-Abfragen.
+- **Nichts verlässt den Rechner ohne eigene Entscheidung.** Exportiert oder veröffentlicht wird nur auf ausdrückliche Aktion.
+- **Sensible Angaben werden vor der Weitergabe angezeigt (geplant):** GPS-Positionen in Bildmetadaten, Namen von Beobachtenden oder Fundorte gefährdeter Arten. Nur freigegebene Angaben gelangen in einen Export.
 
-Die Anwendung hilft ihr, die Daten zu beschreiben und offene Fragen zu klären: Was bedeuten einzelne Spalten? Welche Werte fehlen? Welche Felder gehören zusammen? **Auch Informationen aus Bilddateien – beispielsweise Aufnahmezeit und Standort, sofern in den Metadaten vorhanden – sollen automatisch ausgelesen, mit passenden Beobachtungsdaten verknüpft und gemeinsam dokumentiert werden.** So wird die manuelle Übertragung zwischen Dateien reduziert. Die Forscherin prüft die Zuordnungen und bestätigt fachliche Entscheidungen selbst.
+## 4. Einordnung: Was es schon gibt
 
-Auf dieser Grundlage kann FAIRmorph festgelegte Bereinigungs- und Umstrukturierungsschritte ausführen. Prüfungen machen mögliche Probleme sichtbar. Die Verarbeitung und die zugrunde liegenden Entscheidungen werden dokumentiert, damit Ergebnisse später überprüft und erneut erzeugt werden können.
+FAIRmorph ersetzt keine bestehenden Werkzeuge, sondern verbindet die Schritte zwischen Rohdaten und Veröffentlichung.
 
-Am Ende sollen Datenpakete entstehen, die für die Weitergabe und Veröffentlichung in bestehenden Forschungsdateninfrastrukturen vorbereitet sind.
+| Werkzeug | Stärke | Was FAIRmorph ergänzt |
+| --- | --- | --- |
+| [OpenRefine](https://openrefine.org/) | Interaktive Bereinigung von Tabellen | Dokumentiert, *warum* Daten verändert wurden, und wiederholt die Schritte für neue Erhebungen |
+| [Open Data Editor](https://opendataeditor.okfn.org/) | Fehlersuche in Tabellen ohne Programmierung | Fachliche Bedeutung ökologischer Daten, Darwin-Core- und EML-Ausgaben, wiederholbare Verarbeitung |
+| [Frictionless](https://frictionlessdata.io/) | Offener Standard zur Beschreibung und Prüfung von Daten | FAIRmorph baut darauf auf (Data Package, Table Schema) |
+| [GBIF IPT](https://www.gbif.org/ipt) | Veröffentlichung von Biodiversitätsdaten bei GBIF | FAIRmorph bereitet das Darwin Core Archive vorgelagert vor |
 
-**Dahinter steht ein einfacher Grundgedanke:**
+Das Neue ist der durchgängige, geführte Weg: Fachliche Angaben werden einmal erfasst, bleiben nachvollziehbar und lassen sich auf neue Beobachtungen anwenden.
 
-Nicht noch ein Werkzeug für einen einzelnen Verarbeitungsschritt, sondern ein zusammenhängender Arbeitsablauf, der fachliche Verantwortung und technische Unterstützung verbindet.
+## 5. Übertragbar auf andere Daten
 
-FAIRmorph baut dafür auf bestehenden Open-Source-Werkzeugen und offenen Standards auf. Die Software soll Forschende durch die Arbeit führen und gleichzeitig einen unabhängig nutzbaren Softwarekern bereitstellen, den auch andere Projekte und Anwendungen verwenden können.
+FAIRmorph ist nicht auf einen Datensatz zugeschnitten. Die Engine arbeitet mit einem allgemeinen Ereignis- und Beobachtungsmodell nach Darwin Core, deklarativen Verarbeitungsregeln und erweiterbaren Profilen. Der erste Test nutzt eine Robbenzählung; während der Förderung kommt mindestens ein weiterer, unabhängiger Datensatz hinzu.
 
-So können vorhandene Forschungsdaten leichter für neue Untersuchungen, langfristige Vergleiche und beispielsweise die Biodiversitätsforschung aufbereitet werden.
+Die Engine lässt sich ohne Desktop-Anwendung über Kommandozeile oder Python nutzen – zum Beispiel in bestehenden Abläufen des Forschungsdatenmanagements.
 
----
+## Was der Demonstrator zeigt
 
-## Projektstand und Fördervorhaben
+Der Demonstrator ist noch kein nutzbares Produkt. **Demonstriert** heißt: im Proof of Concept gezeigt und durch Tests belegt – nicht für den produktiven Einsatz bereit. **Teilweise** heißt: Teile sind demonstriert. **Geplant** ist Ziel der Förderphase.
 
-### Was bereits existiert
+| Baustein | Stand | Was der Demonstrator zeigt |
+| --- | --- | --- |
+| **Engine** | Demonstriert | Unveränderte Originale mit SHA-256-Prüfsummen, deklarative Transformationen, versionierte Entscheidungen, überprüfbare Verarbeitungsläufe mit Audit-Informationen |
+| **Workbench** | Demonstriert | Projekt anlegen, Dateien importieren, Verarbeitung ausführen, Integrität prüfen. Installationspakete für Windows und Linux: [v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1) |
+| **Test mit realen Daten** | Demonstriert | Eine unabhängige Prüfung mit einer öffentlichen antarktischen Robbenzählung (CS-PHOC) besteht die Integritäts- und Inhaltsprüfungen. [Validierung](/validations/) |
+| **Exporte** | Teilweise | Data Package aus einem geprüften Lauf; getrennte Adapter für EML und Darwin Core Archive |
+| **Geführte Fragen, Frictionless-Prüfung, Excel und Bildmetadaten** | Geplant | Kern der Förderphase |
 
-Ein technischer Proof of Concept mit einer eigenständig ausführbaren Python-Engine, einer ersten Desktop-Oberfläche und überprüfbaren Verarbeitungsschritten. Tests mit realen ökologischen Forschungsdaten sowie installierbare Pakete für Windows und Linux belegen wesentliche technische Grundlagen.
+macOS ist nicht Teil des MVP.
 
-### Was mit der Förderung entstehen soll
+## Was in sechs Fördermonaten entstehen soll
 
-In sechs Monaten sollen diese Bausteine zu einem durchgängigen, nutzergetesteten Arbeitsablauf weiterentwickelt werden: mit geführter Datenbeschreibung, fachlichen Freigaben, überprüfbarer Verarbeitung und wiederverwendbaren Exportmöglichkeiten.
+| Monat | Ergebnis |
+| --- | --- |
+| **Juni** | Import von CSV, Excel und Bildmetadaten mit Frictionless-Prüfungen; Originale bleiben erhalten; mehrteilige Datensätze getestet |
+| **Juli** | Fachdialog für Feldbedeutungen, Einheiten, Fehlwerte und Zuordnungen; Entscheidungen und Freigaben versioniert gespeichert |
+| **August** | Verarbeitung, Vorschau, Audit-Protokolle und Prüfberichte als reproduzierbarer Kernablauf; erste Bedienungstests |
+| **September** | Validierte Data Packages und fachliche Exporte; Pilotversion mit realen Daten geprüft |
+| **Oktober** | Tests mit Forschenden und einem weiteren Datensatz; Leistung, Backup und Wiederherstellung geprüft; Vorstellung bei der CoRDI |
+| **November** | Workbench und Engine als dokumentierte Open-Source-Beta für Windows und Linux; Reproduktionsbeispiele |
 
-Das Ergebnis soll eine lokal nutzbare Open-Source-Desktop-Anwendung für Forschende und eine unabhängig einsetzbare Software-Infrastruktur für die wissenschaftliche Datenaufbereitung sein.
+**Danach (Second Stage):** eine öffentlich dokumentierte Fallstudie mit einem Monitoring-Team oder einem öffentlichen Datensatz, Einstiegsanleitungen, Beitragsrichtlinien, eine priorisierte Roadmap und ein Pflegekonzept.
 
-### Offene Entwicklung und technische Nachweise
+## Mit Forschenden entwickeln
 
-FAIRmorph wird als freie Software entwickelt. Quellcode und laufende technische Nachweise sind in den öffentlichen Repositories für [Engine](https://github.com/FAIRmorph/fairmorph-engine), [Workbench](https://github.com/FAIRmorph/fairmorph-workbench) und [unabhängige Validierungen](https://github.com/FAIRmorph/fairmorph-validations) verfügbar.
+Bedienungstests mit Forschenden sind fester Teil der Förderphase (August und Oktober) und werden dokumentiert. Geprüft wird, ob der Ablauf ohne Programmierkenntnisse verständlich ist und sich zuverlässig auf neue Beobachtungsdaten übertragen lässt. Der Demonstrator soll im März 2027 auf dem Tool-Marktplatz des Open Science Festival in Bamberg vorgestellt werden.
 
-*FAIRmorph bewirbt sich um eine Förderung durch den [Prototype Fund](https://prototypefund.de/). Der bestehende Prototyp wurde zur Vorbereitung der Bewerbung entwickelt. Eine Förderung ist bislang nicht bewilligt; der vollständige wissenschaftliche Arbeitsablauf ist noch Entwicklungsziel.*
+## Offene Entwicklung
+
+Alle Bestandteile sind freie Software in öffentlichen Repositories: [Engine](https://github.com/FAIRmorph/fairmorph-engine) und [Workbench](https://github.com/FAIRmorph/fairmorph-workbench) unter MIT-Lizenz, [Validierungen](https://github.com/FAIRmorph/fairmorph-validations) unter Apache 2.0.
+
+**Wie FAIRmorph entwickelt wird:** Maintainer ist Titus Keuler. Code und Dokumentation entstehen mit KI-Unterstützung (Claude); jede Änderung wird vom Maintainer geprüft und freigegeben. Fachliche Bedeutungen – Feldinhalte, Null oder fehlender Wert, Zuordnungen – entscheiden immer Menschen. FAIRmorph selbst nutzt keine KI, um Daten zu interpretieren.

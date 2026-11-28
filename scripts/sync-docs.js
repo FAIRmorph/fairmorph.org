@@ -1,6 +1,6 @@
 /**
  * Sync the CURRENT public documentation of all three FAIRmorph repositories.
- * No submodule SHA or cross-repository access token is needed.
+ * No cross-repository access token is needed.
  *
  * Every npm run prepare-docs / build / dev fetches origin/main.
  * GitHub Actions rebuilds on the portal's own updates and incoming code-updated dispatches.
