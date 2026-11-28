@@ -15,7 +15,7 @@ The navigation groups all four sources. **New Markdown pages in the three upstre
 
 ## Automatic documentation updates
 
-The portal intentionally does **not** freeze documentation at historical Git submodule commits:
+The portal always publishes the current documentation of the upstream repositories:
 
 1. Every `npm run dev` or `npm run build` runs `scripts/sync-docs.js` first.
 2. The synchronizer clones or fetches the **latest `main` revision** of all three public source repositories, reads their Markdown, and rebuilds their generated documentation sections.
@@ -25,7 +25,7 @@ The portal intentionally does **not** freeze documentation at historical Git sub
 
 **There is no hourly polling and no shared PAT or Actions secret introduced by this portal change.** The upstream GitHub App/webhook configuration is managed in GitHub, not in this repository. The cited run demonstrates that the dispatcher worked for at least one event, but does not independently prove that **every** Engine, Workbench, and Validations `main` push is already covered by its current installation/subscription. A repository administrator should verify those three repositories in the [FAIRmorph organization's GitHub App installations](https://github.com/organizations/FAIRmorph/settings/installations) and ensure the dispatcher is subscribed to the desired `main` push events. The portal accepts either `code-updated` or `docs-updated`.
 
-Build failures are visible in [Actions](https://github.com/FAIRmorph/fairmorph.org/actions/workflows/deploy-docs.yml) and must be fixed rather than silently publishing old docs. For an immediate manual refresh use **Actions → Deploy FAIRmorph documentation → Run workflow**. On every trigger, the portal fetches the latest Markdown from **all three** upstream `main` branches, so no submodule SHA update is necessary.
+Build failures are visible in [Actions](https://github.com/FAIRmorph/fairmorph.org/actions/workflows/deploy-docs.yml) and must be fixed rather than silently publishing old docs. For an immediate manual refresh use **Actions → Deploy FAIRmorph documentation → Run workflow**. On every trigger, the portal fetches the latest Markdown from **all three** upstream `main` branches.
 
 ## Local development
 
@@ -57,7 +57,7 @@ src/content/docs/
   validations/             # Generated from fairmorph-validations
 ```
 
-Generated sections should not be hand-edited or committed. Fix factual mistakes in the upstream source repository; the next build will reflect the change. The older `external/engine` and `external/gui` Git submodule references may still appear in the repository for historical reasons, but **the current documentation pipeline does not checkout or depend on them**. Do **not** use `--recurse-submodules` for a new portal checkout.
+Generated sections should not be hand-edited or committed. Fix factual mistakes in the upstream source repository; the next build will reflect the change.
 
 ## Build and verification
 

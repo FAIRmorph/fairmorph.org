@@ -12,10 +12,8 @@ jobs:
   build-and-verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout portal without legacy pinned submodules
+      - name: Checkout portal
         uses: actions/checkout@v4
-        with:
-          submodules: false
       - name: Set up Node 24
         uses: actions/setup-node@v4
         with:

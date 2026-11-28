@@ -23,10 +23,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout portal (legacy submodules not used)
+      - name: Checkout portal
         uses: actions/checkout@v4
-        with:
-          submodules: false
 
       - name: Set up Node 24
         uses: actions/setup-node@v4
