@@ -7,8 +7,8 @@ description: FAIRmorph's research rationale, scientific safeguards, reproducibil
 
 The intended **guided, no-code desktop workflow** would make those tasks easier without taking scientific interpretation away from researchers. The Python Engine already preserves source evidence and supports explicit, verifiable processing; the Workbench currently exposes a narrower technical interface. **The full guided experience remains a development goal.**
 
-:::caution[Prototype Fund (Germany) — experimental research prototype]
-FAIRmorph was developed **solely to prepare an application to Germany's [Prototype Fund](https://prototypefund.de/)**; no grant, selection or endorsement is claimed. This is **not production-ready software**. For the concrete proposal, current evidence and six-month plan, visit the **[Prototype Fund application (German)](/guide/prototype-fund/)**.
+:::caution[Proof of concept]
+FAIRmorph is an experimental proof of concept, built to prepare an application to Germany's [Prototype Fund](https://prototypefund.de/). It is not production-ready software. The concrete proposal and six-month plan: **[Prototype Fund application (German)](/guide/prototype-fund/)**.
 :::
 
 ## Research evidence: the FAIR implementation gap
@@ -43,6 +43,10 @@ For example, a revised species-count definition can be recorded **without silent
 
 **Limits:** RUN audit coverage differs by processing path; it is **not a complete cell-by-cell history** of every transformation. Checksums and verification prove defined technical integrity properties, not biological correctness or publication approval. Details: [Engine data contracts](/engine/docs/data-contracts/) and [scope policy](/engine/docs/scope-and-development/).
 
+## Local, open and standards-based
+
+FAIRmorph runs on the researcher's own computer: no account, no cloud service, no telemetry. Data leave the machine only through an explicit export. It builds on open standards (Frictionless Data Package, Darwin Core Archive, EML, GeoJSON) and complements tools such as OpenRefine, the Open Data Editor and GBIF IPT rather than replacing them. See [where FAIRmorph fits](/#where-fairmorph-fits).
+
 ## Three complementary repositories
 
 **[Engine](/engine/)** implements source preservation, decision contracts, pipelines and verifiable RUNs. **[Workbench](/workbench/)** provides the local Svelte/Tauri user interface; it is not a separate scientific approval authority. **[Validations](/validations/)** independently audits specific real-data cases against original values, without exercising the full desktop workflow.
@@ -57,13 +61,13 @@ Today the Engine covers import, selected transformations, versioning and verific
 
 ## Current evidence from real data
 
-The [independent CS-PHOC test](/validations/docs/cs-phoc-reproduction-and-results/) checks pinned original ecological census data: **322 survey-window records**, **2,144 count records**, **16,940 recorded category values** (including **11,599 explicit zeros**) and **4,500 blank cells**. The Engine RUN is verified. Separate **dataset-specific** code produces Darwin Core Archive, PANGAEA-preparation TSV and GeoJSON **test outputs**, then independently audits the values against the source.
+The [independent CS-PHOC validation](/validations/) processes a public Antarctic seal census with the Engine and checks the result against the original data. The verified RUN and the independent content audit both pass; the test runs in CI and can be reproduced step by step.
 
-This is **not** a population estimate, scientific approval or proof of generic Workbench exports. The automated test **does not exercise the Workbench UI**. Reproduction steps and full output counts belong in the [validation guide](/validations/docs/cs-phoc-reproduction-and-results/).
+This is a technical test, not a population estimate, a scientific approval or proof of generic Workbench exports. The automated test does not exercise the Workbench UI.
 
 ## What the prototype demonstrates—and what comes next
 
-**Demonstrated:** unchanged sources, selected declarative transformations, versioned definitions and decisions, verified RUNs, basic desktop workflows and independent real-data checks. The [v0.1.1 release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1) includes built and smoke-tested Windows/Linux packages with a bundled Engine. Linux packages and portable Windows startup were manually tested; a brief [Windows console flash](https://github.com/FAIRmorph/fairmorph-workbench/issues/17) remains open.
+**Demonstrated:** unchanged sources, selected declarative transformations, versioned definitions and decisions, verified RUNs, basic desktop workflows and independent real-data checks. The [v0.1.1 pre-release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1) provides Windows and Linux packages with a bundled Engine; macOS is not part of the MVP.
 
 **Still planned or not verified:** complete guided scientific no-code workflows, broader ecological/GIS and media support, robust large-data/recovery operations, generic Workbench publication, full graphical acceptance testing, DOI assignment and publisher approval. The [Prototype Fund application](/guide/prototype-fund/) presents the six-month development plan and evidence boundaries.
 

@@ -1,73 +1,113 @@
 ---
-title: FAIRmorph
-description: Make ecological research data easier to combine, clean, describe and reuse—with guided curation, transparent provenance and reproducible workflows.
+title: Guided FAIR data preparation for ecology
+description: Open-source desktop software that guides ecological researchers from raw field data to documented, checked and reusable data packages — locally, offline and without an account.
 template: splash
 hero:
   title: Making ecological data FAIR shouldn't be this complicated.
-  tagline: FAIRmorph aims to guide ecological researchers from scattered field data to understandable, reusable datasets—with reviewable decisions and reproducible processing in a local-first desktop application.
+  tagline: FAIRmorph is open-source desktop software that guides ecological researchers from raw field data to documented, checked and reusable data packages. It runs on your own computer — offline, with no account and no telemetry.
   actions:
     - text: Prototype Fund application (DE)
       link: /guide/prototype-fund/
       icon: right-arrow
       variant: primary
-    - text: Explore the concept
-      link: /guide/overview/
-      icon: right-arrow
+    - text: What works today
+      link: '#what-works-today'
+      variant: secondary
+    - text: Source code on GitHub
+      link: https://github.com/fairmorph
+      icon: external
+      variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Badge, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-:::tip[Prototype Fund application — start here (German)]
-**[FAIRmorph's concrete application: the problem, working proof of concept, evidence and six-month plan](/guide/prototype-fund/)**
-
-This experimental prototype was developed **exclusively to prepare an application**. No Prototype Fund award, selection or endorsement is claimed. It is **not production-ready software**.
+:::note[Proof of concept]
+FAIRmorph is an experimental proof of concept, built to prepare an application to Germany's [Prototype Fund](https://prototypefund.de/). It is not production-ready software.
 :::
 
-**Good field data are not automatically reusable data.** Researchers still need to connect observations, explain field meanings and missing values, check transformations and document their decisions. FAIRmorph aims to make that work easier without taking scientific judgment away from researchers. [Read the research background and project concept](/guide/overview/).
+**Good field data are not automatically reusable data.** Others can only reuse observations if they know what each field means, which unit was used and whether an empty cell means "zero" or "not recorded" ([Roche et al., 2015](https://doi.org/10.1371/journal.pbio.1002295); [Jantzen & Vriend, 2026](https://doi.org/10.1016/j.ecoinf.2026.103712)). FAIR stands for findable, accessible, interoperable and reusable. [Background and concept](/guide/overview/).
 
-**Public benefit, grounded in research:** Studies document barriers to reusing archived ecological data and putting FAIR principles into practice ([Roche et al., 2015](https://doi.org/10.1371/journal.pbio.1002295); [Jantzen & Vriend, 2026](https://doi.org/10.1016/j.ecoinf.2026.103712)). FAIRmorph aims to help make existing—including publicly funded—research data more useful for biodiversity science, environmental monitoring and conservation, while reducing repeated data-preparation work. **Its impact will be evaluated through practical user testing.** [Why this matters](/guide/prototype-fund/).
-
-## From scattered data work to guided, reusable curation
-
-![Two workflows for ecological data curation: conventional work often involves Python or R scripts, manual configuration and field mapping, specialist data-curation knowledge, and repeated cleanup; FAIRmorph aims to combine original data, guided scientific review, versioned decisions and verifiable RUNs.](/img/curation-workflows.svg)
-
-*Conceptual comparison:* Python/R scripts, manual configuration and expert field mapping are **common challenges, not universal requirements**. FAIRmorph already supports source preservation, selected technical transformations and verifiable RUNs; **guided no-code scientific review and general-purpose standards-based exports remain development goals**. See the [research evidence](/guide/overview/#research-evidence-the-fair-implementation-gap) and [implementation status](/guide/prototype-fund/).
-
-## What FAIRmorph aims to make easier
+## How it works
 
 <CardGrid>
-  <Card title="Bring ecological data together" icon="share">
-    Keep original files intact while connecting observations, counts and related records through explicit, repeatable transformations.
+  <Card title="1 · Bring your files" icon="document">
+    Import tables as they are. Originals are never changed; checksums show if anything differs.
+
+    <Badge text="Works today: CSV" variant="success" /> <Badge text="Planned: Excel, image metadata" variant="note" />
   </Card>
-  <Card title="Explain scientific meaning" icon="document">
-    Make field definitions, units, methods and the difference between zero and missing values clear through guided, reviewable questions.
+  <Card title="2 · Answer questions about your data" icon="comment">
+    Instead of writing scripts or configuration files, you answer plain questions about fields, units and missing values. Your answers become versioned decisions.
+
+    <Badge text="Planned" variant="note" />
   </Card>
-  <Card title="Check and trace decisions" icon="approve-check">
-    See what changed, inspect validation results and retain versioned processing evidence instead of relying on undocumented spreadsheet edits.
-  </Card>
-  <Card title="Prepare data for reuse" icon="list-format">
-    Carry context and provenance forward so colleagues can understand results and supported exchange formats can be prepared from verified data.
+  <Card title="3 · Get reusable data packages" icon="rocket">
+    FAIRmorph applies your decisions, checks the result, records each step and prepares standard packages: Data Package, Darwin Core Archive, EML, GeoJSON.
+
+    <Badge text="Prototype" variant="caution" />
   </Card>
 </CardGrid>
 
-**The guided, no-code scientific workflow is the product goal, not an implemented end-to-end feature.** The Engine already supports selected operations, field-definition revisions and verified RUNs; the Workbench currently exposes a narrower technical workflow. [Scientific safeguards and architecture](/guide/overview/#transparent-versioned-and-reproducible-by-design).
+## A question for you, not for your scripts
+
+<Card title="Column “count” in seal_census.csv" icon="information">
+  Some cells are empty, others contain `0`. What does an empty cell mean?
+
+  - Not counted — the value is unknown
+  - Counted, no animals seen — treat as 0
+  - Not applicable at this site
+
+  Your answer is stored as a versioned decision and reused for every new survey.
+</Card>
+
+*Design concept for the guided dialog <Badge text="Planned" variant="note" />. The Engine already stores such decisions as versioned, reviewable records, and every RUN refers to the decisions it used.*
+
+![Two workflows for ecological data curation: conventional work often involves scripts, manual configuration, expert field mapping and repeated cleanup; FAIRmorph combines original data, guided scientific review, versioned decisions and verifiable RUNs.](/img/curation-workflows.svg)
 
 ## What works today?
 
-| Area | Demonstrated in the proof of concept | Still to build or verify |
+| Area | Status | What you can check |
 | --- | --- | --- |
-| **Engine** | Unchanged source imports, selected declarative transformations, versioned reviews and verifiable RUNs. | Broader guided scientific workflows and production-scale reliability. |
-| **Workbench** | Local project setup, file import, technical pipeline runs, result inspection and integrity checks. | Accessible field-mapping interviews and general-purpose publication workflows. |
-| **Real-data checks** | Independent [CS-PHOC validation](/validations/docs/cs-phoc-reproduction-and-results/) against **16,940 recorded category values**; dataset-specific test exports. | Scientific approval and general-purpose exports directly from the Workbench. |
-| **Distribution** | [v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1) automatically packages the bundled Engine for Windows and Linux. Linux packages and Windows portable startup were manually checked. | Full desktop acceptance testing and operational hardening; a brief [Windows console flash](https://github.com/FAIRmorph/fairmorph-workbench/issues/17) remains open. |
+| **Engine** | <Badge text="Works today" variant="success" /> | Unchanged originals with SHA-256 checksums, declarative transformations, versioned decisions, verifiable RUNs with audit records. [Engine](/engine/) |
+| **Workbench** | <Badge text="Works today" variant="success" /> | Create a project, import files, run a pipeline and check integrity. Packages for Windows and Linux: [v0.1.1 pre-release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1). [Workbench](/workbench/) |
+| **Real research data** | <Badge text="Works today" variant="success" /> | An independent test with a public Antarctic seal census (CS-PHOC) passes the integrity and content checks. [Validation](/validations/) |
+| **Exports** | <Badge text="Prototype" variant="caution" /> | Data Package from a verified RUN; separate EML and Darwin Core Archive adapters. |
+| **Guided questions, Frictionless validation, image metadata** | <Badge text="Planned" variant="note" /> | The core of the funded development. [Six-month plan (DE)](/guide/prototype-fund/) |
 
-**Technical validation is not scientific approval.** The [Prototype Fund application and development plan](/guide/prototype-fund/) distinguishes implemented evidence from the intended six-month product development.
+Technical checks are not scientific approval — that decision stays with researchers.
 
-## Explore FAIRmorph
+## Your data stays on your computer
+
+- **Local and offline.** No account, no cloud service, no telemetry, no update checks.
+- **You decide what leaves your machine.** Nothing is uploaded unless you export or publish it yourself.
+- **Originals stay untouched.** Imported files are stored byte for byte and identified by checksums.
+- **Sensitive details are shown before sharing** <Badge text="Planned" variant="note" /> — for example GPS positions in image metadata, observer names or locations of sensitive species.
+
+## Where FAIRmorph fits
+
+FAIRmorph connects the steps between raw files and publication. It builds on existing tools and open standards instead of replacing them.
+
+| Tool | Strength | How FAIRmorph relates |
+| --- | --- | --- |
+| [OpenRefine](https://openrefine.org/) | Interactive table cleaning | Records *why* data changed and repeats the steps for new surveys |
+| [Open Data Editor](https://opendataeditor.okfn.org/) | No-code error detection in tables | Adds ecological meaning, Darwin Core and EML outputs, repeatable runs |
+| [Frictionless](https://frictionlessdata.io/) | Standard for describing and validating data | FAIRmorph builds on Data Packages and Table Schemas |
+| [GBIF IPT](https://www.gbif.org/ipt) | Publishing biodiversity data to GBIF | FAIRmorph prepares the Darwin Core Archive upstream |
+
+**For data stewards and developers:** the Engine also works without the desktop app, from the command line or Python. [Use the Engine on its own](/guide/installation/#use-the-engine-without-the-desktop-app).
+
+## Developed with researchers
+
+Usability tests with ecological researchers and a second, independent dataset are part of the funded development phase. The demonstrator is planned for the tool marketplace at the Open Science Festival in Bamberg (March 2027).
+
+## How FAIRmorph is developed
+
+FAIRmorph is maintained by Titus Keuler. Code and documentation are written with AI assistance (Claude); every change is reviewed and released by the maintainer. Scientific semantics — field meanings, zero versus missing, mappings — are always decided by people. FAIRmorph itself does not use AI to interpret your data.
+
+Engine, Workbench and website are MIT-licensed, the validations Apache 2.0. All repositories are public on [GitHub](https://github.com/fairmorph).
 
 <CardGrid>
-  <LinkCard title="Concept and scientific background" href="/guide/overview/" description="The FAIR data problem, research context, architecture and safeguards." />
-  <LinkCard title="Python Engine" href="/engine/" description="Data processing, versioned decisions, technical tests and verified RUNs." />
-  <LinkCard title="Desktop Workbench" href="/workbench/" description="Current UI functionality, setup, example workflows and limitations." />
-  <LinkCard title="Independent real-data validation" href="/validations/docs/cs-phoc-reproduction-and-results/" description="Reproduction steps, expected results and the scope of the source-data audit." />
+  <LinkCard title="Concept and background" href="/guide/overview/" description="The FAIR data problem, safeguards and traceable decisions." />
+  <LinkCard title="Python Engine" href="/engine/" description="Processing, versioned decisions and verifiable RUNs." />
+  <LinkCard title="Desktop Workbench" href="/workbench/" description="The local desktop app and its current limits." />
+  <LinkCard title="Real-data validation" href="/validations/" description="How the Engine was tested on a public seal census." />
 </CardGrid>
