@@ -10,8 +10,8 @@ hero:
       link: /guide/prototype-fund/
       icon: right-arrow
       variant: primary
-    - text: What works today
-      link: '#what-works-today'
+    - text: Current status
+      link: '#what-the-demonstrator-shows'
       variant: secondary
     - text: Source code on GitHub
       link: https://github.com/fairmorph
@@ -33,7 +33,7 @@ FAIRmorph is an experimental proof of concept, built to prepare an application t
   <Card title="1 · Bring your files" icon="document">
     Import tables as they are. Originals are never changed; checksums show if anything differs.
 
-    <Badge text="Works today: CSV" variant="success" /> <Badge text="Planned: Excel, image metadata" variant="note" />
+    <Badge text="Demonstrated: CSV" variant="success" /> <Badge text="Planned: Excel, image metadata" variant="note" />
   </Card>
   <Card title="2 · Answer questions about your data" icon="comment">
     Instead of writing scripts or configuration files, you answer plain questions about fields, units and missing values. Your answers become versioned decisions.
@@ -43,7 +43,7 @@ FAIRmorph is an experimental proof of concept, built to prepare an application t
   <Card title="3 · Get reusable data packages" icon="rocket">
     FAIRmorph applies your decisions, checks the result, records each step and prepares standard packages: Data Package, Darwin Core Archive, EML, GeoJSON.
 
-    <Badge text="Prototype" variant="caution" />
+    <Badge text="Partial" variant="caution" />
   </Card>
 </CardGrid>
 
@@ -61,16 +61,18 @@ FAIRmorph is an experimental proof of concept, built to prepare an application t
 
 *Design concept for the guided dialog <Badge text="Planned" variant="note" />. The Engine already stores such decisions as versioned, reviewable records, and every RUN refers to the decisions it used.*
 
-![Two workflows for ecological data curation: conventional work often involves scripts, manual configuration, expert field mapping and repeated cleanup; FAIRmorph combines original data, guided scientific review, versioned decisions and verifiable RUNs.](/img/curation-workflows.svg)
+![Two workflows for ecological data curation: the conventional workflow relies on scripts, manual configuration and mapping, and repeated cleanup; FAIRmorph's target workflow keeps original data, guides researchers with domain-specific questions to combine, clean, describe and review, and produces understandable, reusable data.](/img/curation-workflows.svg)
 
-## What works today?
+## What the demonstrator shows
 
-| Area | Status | What you can check |
+FAIRmorph is a demonstrator, not a product yet. **Demonstrated** means: shown in the proof of concept and covered by tests — not ready for productive use. **Partial** means: parts are demonstrated. **Planned** is the goal of the funded development.
+
+| Area | Status | What the demonstrator shows |
 | --- | --- | --- |
-| **Engine** | <Badge text="Works today" variant="success" /> | Unchanged originals with SHA-256 checksums, declarative transformations, versioned decisions, verifiable RUNs with audit records. [Engine](/engine/) |
-| **Workbench** | <Badge text="Works today" variant="success" /> | Create a project, import files, run a pipeline and check integrity. Packages for Windows and Linux: [v0.1.1 pre-release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1). [Workbench](/workbench/) |
-| **Real research data** | <Badge text="Works today" variant="success" /> | An independent test with a public Antarctic seal census (CS-PHOC) passes the integrity and content checks. [Validation](/validations/) |
-| **Exports** | <Badge text="Prototype" variant="caution" /> | Data Package from a verified RUN; separate EML and Darwin Core Archive adapters. |
+| **Engine** | <Badge text="Demonstrated" variant="success" /> | Unchanged originals with SHA-256 checksums, declarative transformations, versioned decisions, verifiable RUNs with audit records. [Engine](/engine/) |
+| **Workbench** | <Badge text="Demonstrated" variant="success" /> | Create a project, import files, run a pipeline and check integrity. Packages for Windows and Linux: [v0.1.1 pre-release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1). [Workbench](/workbench/) |
+| **Real research data** | <Badge text="Demonstrated" variant="success" /> | An independent test with a public Antarctic seal census (CS-PHOC) passes the integrity and content checks. [Validation](/validations/) |
+| **Exports** | <Badge text="Partial" variant="caution" /> | Data Package from a verified RUN; separate EML and Darwin Core Archive adapters. |
 | **Guided questions, Frictionless validation, image metadata** | <Badge text="Planned" variant="note" /> | The core of the funded development. [Six-month plan (DE)](/guide/prototype-fund/) |
 
 Technical checks are not scientific approval — that decision stays with researchers.

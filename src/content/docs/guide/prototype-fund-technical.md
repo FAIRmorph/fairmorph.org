@@ -32,9 +32,9 @@ FAIRmorph erfindet keine eigenen Austauschformate, sondern setzt etablierte Open
 
 | Baustein | Rolle | Stand |
 | --- | --- | --- |
-| **[Polars](https://pola.rs/)** | Tabellenoperationen: filtern, verbinden, umstrukturieren | Funktioniert heute |
-| **[JSON Schema](https://json-schema.org/) und SQLite** | Maschinenlesbare Datenverträge und lokaler Projektkatalog | Funktioniert heute |
-| **[Darwin Core Archive](https://dwc.tdwg.org/text/) und [EML](https://eml.ecoinformatics.org/)** | Getrennte Export-Adapter der Engine | Prototyp |
+| **[Polars](https://pola.rs/)** | Tabellenoperationen: filtern, verbinden, umstrukturieren | Demonstriert |
+| **[JSON Schema](https://json-schema.org/) und SQLite** | Maschinenlesbare Datenverträge und lokaler Projektkatalog | Demonstriert |
+| **[Darwin Core Archive](https://dwc.tdwg.org/text/) und [EML](https://eml.ecoinformatics.org/)** | Getrennte Export-Adapter der Engine | Teilweise |
 | **[Frictionless](https://frictionlessdata.io/)** | Technische Beschreibung und Validierung als Data Package mit Table Schemas | Geplant |
 | **[OpenRefine](https://openrefine.org/), [Open Data Editor](https://opendataeditor.okfn.org/), [GBIF IPT](https://www.gbif.org/ipt)** | Ergänzende Werkzeuge für Bereinigung, Tabellenprüfung und Veröffentlichung | FAIRmorph übernimmt die vorgelagerte, dokumentierte Aufbereitung |
 
@@ -62,17 +62,19 @@ fairmorph-engine handshake
 
 Ein vollständiges Beispiel vom Import bis zum geprüften Lauf zeigt die [Anleitung der Engine](/engine/docs/user-guide/). Befehle und Python-Schnittstelle: [CLI- und API-Referenz](/engine/docs/api-reference/).
 
-## 5. Was der Proof of Concept heute nachweist
+## 5. Was der Demonstrator zeigt
+
+**Demonstriert** heißt: im Proof of Concept gezeigt und durch Tests belegt – nicht für den produktiven Einsatz bereit. **Teilweise:** Teile sind demonstriert. **Geplant:** Ziel der Förderphase.
 
 | Bereich | Stand | Nachweis |
 | --- | --- | --- |
-| **Datenverwaltung** | Funktioniert heute | Originale werden unverändert gespeichert und über SHA-256 identifiziert; ein lokaler Katalog verwaltet Quellen und Ergebnisse. |
-| **Verarbeitung** | Funktioniert heute | Deklarative Polars-Pipelines; Ergebnisse als Parquet. |
-| **Fachliche Entscheidungen** | Funktioniert heute | Versionierte Felddefinitionen, Zuordnungen und ausdrückliche Bestätigungen, gebunden an Verarbeitungsläufe. |
-| **Prüfbarkeit** | Funktioniert heute | Jeder RUN dokumentiert Eingaben, Konfiguration, Ergebnisse und Prüfsummen; Integritätsprüfungen erkennen Veränderungen. |
-| **Desktop** | Funktioniert heute | Projekte anlegen, Quellen importieren, Pipelines ausführen, Ergebnisse und Integrität prüfen. |
-| **Distribution** | Funktioniert heute | Automatisierte Builds für Windows und Linux mit integrierter Engine ([v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1)). macOS ist nicht Teil des MVP. |
-| **Exporte** | Prototyp | Data Package aus einem geprüften RUN; getrennte Adapter für EML und Darwin Core Archive. |
+| **Datenverwaltung** | Demonstriert | Originale werden unverändert gespeichert und über SHA-256 identifiziert; ein lokaler Katalog verwaltet Quellen und Ergebnisse. |
+| **Verarbeitung** | Demonstriert | Deklarative Polars-Pipelines; Ergebnisse als Parquet. |
+| **Fachliche Entscheidungen** | Demonstriert | Versionierte Felddefinitionen, Zuordnungen und ausdrückliche Bestätigungen, gebunden an Verarbeitungsläufe. |
+| **Prüfbarkeit** | Demonstriert | Jeder RUN dokumentiert Eingaben, Konfiguration, Ergebnisse und Prüfsummen; Integritätsprüfungen erkennen Veränderungen. |
+| **Desktop** | Demonstriert | Projekte anlegen, Quellen importieren, Pipelines ausführen, Ergebnisse und Integrität prüfen. |
+| **Distribution** | Demonstriert | Automatisierte Builds für Windows und Linux mit integrierter Engine ([v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1)). macOS ist nicht Teil des MVP. |
+| **Exporte** | Teilweise | Data Package aus einem geprüften RUN; getrennte Adapter für EML und Darwin Core Archive. |
 
 **Test mit realen Daten:** Ein eigenständiges Validierungsprojekt verarbeitet die öffentliche CS-PHOC-Robbenzählung mit der Engine und vergleicht das Ergebnis unabhängig mit den Originaldaten. Integritäts- und Inhaltsprüfung sind bestanden; der Test läuft automatisch in der CI und lässt sich vollständig reproduzieren. [Ergebnis und Reproduktion](/validations/).
 

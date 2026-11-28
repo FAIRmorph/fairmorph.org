@@ -25,7 +25,7 @@ Für einzelne Schritte gibt es gute Werkzeuge. Schwierig bleibt der ganze Weg: D
 
 ## 2. Ein geführter Weg von den Rohdaten zum geprüften Datenpaket
 
-So soll die Arbeit mit FAIRmorph am Ende der Förderung aussehen. Was davon heute schon funktioniert, zeigt der [Stand des Proof of Concept](#was-der-proof-of-concept-heute-nachweist).
+So soll die Arbeit mit FAIRmorph am Ende der Förderung aussehen. Was davon heute schon funktioniert, zeigt der [Stand des Demonstrators](#was-der-demonstrator-zeigt).
 
 1. **Dateien öffnen.** Eine Forscherin öffnet ihre Tabellen in der Desktop-Anwendung. Die Originaldateien bleiben unverändert; Prüfsummen machen jede Abweichung sichtbar.
 2. **Fragen beantworten.** Statt Skripte oder Konfigurationsdateien zu schreiben, beantwortet sie verständliche Fragen, zum Beispiel:
@@ -63,14 +63,16 @@ FAIRmorph ist nicht auf einen Datensatz zugeschnitten. Die Engine arbeitet mit e
 
 Die Engine lässt sich ohne Desktop-Anwendung über Kommandozeile oder Python nutzen – zum Beispiel in bestehenden Abläufen des Forschungsdatenmanagements.
 
-## Was der Proof of Concept heute nachweist
+## Was der Demonstrator zeigt
 
-| Baustein | Stand | Was sich prüfen lässt |
+Der Demonstrator ist noch kein nutzbares Produkt. **Demonstriert** heißt: im Proof of Concept gezeigt und durch Tests belegt – nicht für den produktiven Einsatz bereit. **Teilweise** heißt: Teile sind demonstriert. **Geplant** ist Ziel der Förderphase.
+
+| Baustein | Stand | Was der Demonstrator zeigt |
 | --- | --- | --- |
-| **Engine** | Funktioniert heute | Unveränderte Originale mit SHA-256-Prüfsummen, deklarative Transformationen, versionierte Entscheidungen, überprüfbare Verarbeitungsläufe mit Audit-Informationen |
-| **Workbench** | Funktioniert heute | Projekt anlegen, Dateien importieren, Verarbeitung ausführen, Integrität prüfen. Installationspakete für Windows und Linux: [v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1) |
-| **Test mit realen Daten** | Funktioniert heute | Eine unabhängige Prüfung mit einer öffentlichen antarktischen Robbenzählung (CS-PHOC) besteht die Integritäts- und Inhaltsprüfungen. [Validierung](/validations/) |
-| **Exporte** | Prototyp | Data Package aus einem geprüften Lauf; getrennte Adapter für EML und Darwin Core Archive |
+| **Engine** | Demonstriert | Unveränderte Originale mit SHA-256-Prüfsummen, deklarative Transformationen, versionierte Entscheidungen, überprüfbare Verarbeitungsläufe mit Audit-Informationen |
+| **Workbench** | Demonstriert | Projekt anlegen, Dateien importieren, Verarbeitung ausführen, Integrität prüfen. Installationspakete für Windows und Linux: [v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1) |
+| **Test mit realen Daten** | Demonstriert | Eine unabhängige Prüfung mit einer öffentlichen antarktischen Robbenzählung (CS-PHOC) besteht die Integritäts- und Inhaltsprüfungen. [Validierung](/validations/) |
+| **Exporte** | Teilweise | Data Package aus einem geprüften Lauf; getrennte Adapter für EML und Darwin Core Archive |
 | **Geführte Fragen, Frictionless-Prüfung, Excel und Bildmetadaten** | Geplant | Kern der Förderphase |
 
 macOS ist nicht Teil des MVP.

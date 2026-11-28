@@ -1,7 +1,7 @@
 
 <svg xmlns="http://www.w3.org/2000/svg" width="1752" height="897" viewBox="0 0 1752 897" role="img" aria-labelledby="svgTitle svgDesc">
 <title id="svgTitle">From scattered data work to guided, reusable curation</title>
-<desc id="svgDesc">Comparison of a conventional ecological-data workflow involving Python or R programming, manual mapping and specialist curation, with FAIRmorph’s approach to guided ecological data curation, traceable original data and reusable outputs.</desc>
+<desc id="svgDesc">Comparison of a conventional ecological-data workflow involving Python or R programming, manual mapping and specialist curation, with FAIRmorph’s target workflow of guided ecological data curation, traceable original data and reusable outputs.</desc>
 <defs>
   <linearGradient id="leftPanel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8f9fa"/><stop offset="1" stop-color="#f3f5f7"/></linearGradient>
   <linearGradient id="leftHead" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6ebef"/><stop offset="1" stop-color="#edf0f3"/></linearGradient>
@@ -40,7 +40,9 @@
 <path d="M938 193 C933 175 946 163 970 164 C975 184 960 203 938 193 Z" stroke="#85ae63" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="#c5e4b0" />
 <path d="M939 193 C947 183 954 178 964 173" stroke="#4c8840" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 <text x="1007" y="185" font-size="30" font-weight="750" fill="#145434" >FAIRmorph’s approach</text>
-<text x="1007" y="219" font-size="21.5" font-weight="400" fill="#203c35" >Structured, transparent and reusable – tailored to ecological data.</text>
+<rect x="1352" y="160" width="178" height="34" rx="17" fill="#ffffff" stroke="#2f8a57" stroke-width="1.6"/>
+<text x="1441" y="183" font-size="17" font-weight="650" fill="#1f6b43" text-anchor="middle">Target workflow</text>
+<text x="1007" y="219" font-size="21.5" font-weight="400" fill="#203c35" >Structured, transparent and reusable – on your own computer.</text>
 <rect x="47" y="249" width="775" height="115" rx="18" fill="#ffffff" stroke="#e5ebef" stroke-width="1.5" filter="url(#shadow)"/>
 <rect x="47" y="401" width="775" height="148" rx="18" fill="#ffffff" stroke="#e5ebef" stroke-width="1.5" filter="url(#shadow)"/>
 <rect x="47" y="588" width="775" height="123" rx="18" fill="#ffffff" stroke="#e5ebef" stroke-width="1.5" filter="url(#shadow)"/>
@@ -110,11 +112,11 @@
 <path d="M79 759 V773 M79 782 V784" stroke="#435e72" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 <circle cx="922" cy="771" r="21" fill="none" stroke="#7b9e55" stroke-width="3.5"/>
 <path d="M910 770 L919 779 L934 763" stroke="#1b7541" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-<text x="122" y="765" font-size="19.3" fill="#17283b"><tspan font-weight="750">The challenge:</tspan><tspan font-weight="400"> Combining observations, resolving inconsistencies</tspan></text>
+<text x="122" y="765" font-size="19.3" fill="#17283b"><tspan font-weight="750">The challenge:</tspan><tspan font-weight="400" dx="7">Combining observations, resolving inconsistencies</tspan></text>
 <text x="122" y="791" font-size="18.7" font-weight="400" fill="#17283b" >and explaining fields typically requires programming skills (Python or R),</text>
 <text x="122" y="816" font-size="18.7" font-weight="400" fill="#17283b" >manual data configuration and domain expertise. When data are shared</text>
 <text x="122" y="841" font-size="18.7" font-weight="400" fill="#17283b" >or updated, colleagues often have to reconstruct and re-validate the workflow.</text>
-<text x="964" y="765" font-size="19.3" fill="#16462e"><tspan font-weight="750">The result:</tspan><tspan font-weight="400"> Step-by-step, domain-specific guidance helps researchers</tspan></text>
+<text x="964" y="765" font-size="19.3" fill="#16462e"><tspan font-weight="750">The result:</tspan><tspan font-weight="400" dx="7">Step-by-step, domain-specific guidance helps researchers</tspan></text>
 <text x="964" y="791" font-size="18.7" font-weight="400" fill="#16462e" >explain their data once, keep the decisions visible and produce well-documented,</text>
 <text x="964" y="816" font-size="18.7" font-weight="400" fill="#16462e" >reusable data for sharing, publication and long-term use.</text>
 </svg>
