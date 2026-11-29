@@ -67,4 +67,4 @@ FAIRmorph is a **technical proof of concept for Germany’s Prototype Fund**, no
 
 ## License
 
-This portal is licensed under [MIT](LICENSE). Imported documentation remains owned and licensed by its respective source repository. Original CS-PHOC scientific data retains its own source attribution and licensing.
+This portal is licensed under the [Apache License 2.0](LICENSE). Imported documentation remains owned and licensed by its respective source repository. Original CS-PHOC scientific data retains its own source attribution and licensing.
