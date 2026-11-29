@@ -70,7 +70,7 @@ Der Demonstrator ist noch kein nutzbares Produkt. **Demonstriert** heißt: im Pr
 | Baustein | Stand | Was der Demonstrator zeigt |
 | --- | --- | --- |
 | **Engine** | Demonstriert | Unveränderte Originale mit SHA-256-Prüfsummen, deklarative Transformationen, versionierte Entscheidungen, überprüfbare Verarbeitungsläufe mit Audit-Informationen |
-| **Workbench** | Demonstriert | Mit dem mitgelieferten Beispiel die Fragen zu einem Feld beantworten, die übrigen Entscheidungen freigeben, verarbeiten, Ergebnis und Audit lesen und die Antwort ändern. Installationspakete für Windows und Linux: [v0.1.5](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.5) |
+| **Workbench** | Demonstriert | Mit dem mitgelieferten Beispiel die Fragen zu einem Feld beantworten, die übrigen Entscheidungen freigeben, verarbeiten, Ergebnis und Audit lesen und die Antwort ändern. Installationspakete für Windows und Linux: [v0.1.6](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.6) |
 | **Test mit realen Daten** | Demonstriert | Eine unabhängige Prüfung mit einer öffentlichen antarktischen Robbenzählung (CS-PHOC) besteht die Integritäts- und Inhaltsprüfungen. [Validierung](/validations/) |
 | **Exporte** | Teilweise | Aus einem geprüften Lauf: Darwin Core Archive mit EML (auch in der Desktop-Anwendung) und Data Package |
 | **Geführte Fragen zu jedem Feld, Frictionless-Prüfung, Excel und Bildmetadaten** | Geplant | Kern der Förderphase |
