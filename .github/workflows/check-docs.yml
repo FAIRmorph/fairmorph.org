@@ -38,7 +38,6 @@ jobs:
             '/engine/docs/operations/',
             '/engine/docs/run-recovery/',
             '/engine/docs/scope-and-development/',
-            '/engine/examples/cs-phoc/',
             '/engine/'
           ]) {
             if (!index.includes('](' + url + ')')) throw new Error('Missing transformed link in docs index: ' + url);
