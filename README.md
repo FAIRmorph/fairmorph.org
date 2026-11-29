@@ -10,6 +10,7 @@ This repository hosts the **[FAIRmorph project documentation](https://www.fairmo
 | [Engine](https://github.com/FAIRmorph/fairmorph-engine) | `fairmorph-engine/main` | Installation, CLI/API, project pipelines, contracts, verification and expected results |
 | [Workbench](https://github.com/FAIRmorph/fairmorph-workbench) | `fairmorph-workbench/main` | Desktop installation, UI walkthrough, Engine integration and current limits |
 | [Validations](https://github.com/FAIRmorph/fairmorph-validations) | `fairmorph-validations/main` | Reproducible real-data CS-PHOC evidence, configurations and interpretation of the audit |
+| [Specification](https://github.com/FAIRmorph/fairmorph-engine/tree/main/docs/spec) | `fairmorph-engine/main`, `docs/spec/` | FAIRmorph Specification v0.1, published at `/spec/` |
 
 The navigation groups all four sources. **New Markdown pages in the three upstream repositories appear in the relevant navigation section automatically**, without updating `astro.config.mjs`.
 
@@ -55,6 +56,7 @@ src/content/docs/
   engine/                  # Generated from fairmorph-engine
   workbench/               # Generated from fairmorph-workbench
   validations/             # Generated from fairmorph-validations
+  spec/                    # Generated from fairmorph-engine/docs/spec (not under engine/)
 ```
 
 Generated sections should not be hand-edited or committed. Fix factual mistakes in the upstream source repository; the next build will reflect the change.

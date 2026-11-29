@@ -86,7 +86,7 @@ Selbst ausprobieren: [Demonstrator in etwa zehn Minuten](/guide/try-the-demonstr
 
 - **Allgemeines Datenmodell (Geplant):** Ereignisse, Beobachtungen und Messwerte angelehnt an Darwin Core (SamplingEvent, Occurrence, MeasurementOrFact) – nicht an einen Erhebungstyp gebunden. Die Zuordnung wird aus den bestätigten Feldantworten abgeleitet.
 - **Deklarative Regeln:** Verarbeitungsschritte werden beschrieben, nicht programmiert, und lassen sich auf neue Erhebungen anwenden.
-- **Maschinenlesbare Verträge:** Projekt-, Lauf- und Exportstrukturen sind als JSON Schema festgelegt ([Datenverträge](/engine/docs/data-contracts/)).
+- **Maschinenlesbare Verträge:** Projekt-, Lauf- und Exportstrukturen sind als JSON Schema festgelegt ([Datenverträge](https://github.com/FAIRmorph/fairmorph-engine/tree/main/src/fairmorph_engine/contracts)).
 
 ## 7. Sechs Fördermonate mit überprüfbaren Ergebnissen
 
