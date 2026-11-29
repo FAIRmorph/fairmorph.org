@@ -1,0 +1,133 @@
+---
+import Default from '@astrojs/starlight/components/Header.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+import { Icon } from '@astrojs/starlight/components';
+
+// The homepage uses the splash template and has no sidebar, so it gets a
+// drop-down menu with the same navigation. Other pages keep the sidebar only.
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const isSplash = entry.data.template === 'splash';
+
+// Show the groups collapsed in the menu, except the project pages.
+type Entry = (typeof sidebar)[number];
+const collapse = (entries: Entry[], depth = 0): Entry[] =>
+	entries.map((item) =>
+		item.type === 'group'
+			? {
+					...item,
+					collapsed: !(depth === 0 && item.label === 'Project'),
+					entries: collapse(item.entries, depth + 1),
+				}
+			: item,
+	);
+const menu = collapse(sidebar);
+---
+
+{
+	isSplash ? (
+		<div class="home-header">
+			<Default />
+			<details class="home-menu print:hidden">
+				<summary>
+					<Icon name="bars" class="open-icon" />
+					<Icon name="close" class="close-icon" />
+					<span>Menu</span>
+				</summary>
+				<nav class="panel" aria-label="Main">
+					<SidebarSublist sublist={menu} />
+				</nav>
+			</details>
+		</div>
+	) : (
+		<Default />
+	)
+}
+
+<script>
+	for (const menu of document.querySelectorAll<HTMLDetailsElement>('.home-menu')) {
+		const summary = menu.querySelector('summary');
+		document.addEventListener('click', (event) => {
+			if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+		});
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && menu.open) {
+				menu.open = false;
+				summary?.focus();
+			}
+		});
+	}
+</script>
+
+<style>
+	.home-header {
+		display: flex;
+		align-items: center;
+		gap: var(--sl-nav-gap);
+		height: 100%;
+	}
+	.home-header > :global(.header) {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.home-menu {
+		position: relative;
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.4rem 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+		cursor: pointer;
+		list-style: none;
+		user-select: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary:hover,
+	.home-menu[open] summary {
+		border-color: var(--sl-color-gray-3);
+		background: var(--sl-color-gray-6);
+	}
+	.close-icon,
+	.home-menu[open] .open-icon {
+		display: none;
+	}
+	.home-menu[open] .close-icon {
+		display: inline-block;
+	}
+
+	.panel {
+		position: absolute;
+		inset-inline-end: 0;
+		top: calc(100% + 0.5rem);
+		z-index: var(--sl-z-index-menu);
+		width: min(22rem, calc(100vw - 2 * var(--sl-nav-pad-x)));
+		max-height: calc(100vh - var(--sl-nav-height) - 1rem);
+		overflow-y: auto;
+		padding: 1rem;
+		border: 1px solid var(--sl-color-hairline-shade);
+		border-radius: 0.5rem;
+		background: var(--sl-color-bg-nav);
+		box-shadow: var(--sl-shadow-md);
+	}
+	.panel :global(a) {
+		display: block;
+		padding: 0.3em var(--sl-sidebar-item-padding-inline);
+		border-radius: 0.25rem;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	.panel :global(a:hover) {
+		color: var(--sl-color-white);
+	}
+	.panel :global(a[aria-current='page']) {
+		color: var(--sl-color-text-invert);
+		background-color: var(--sl-color-text-accent);
+	}
+</style>
