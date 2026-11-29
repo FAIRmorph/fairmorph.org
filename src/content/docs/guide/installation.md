@@ -9,7 +9,7 @@ description: Try the FAIRmorph desktop app, use the Engine on its own, reproduce
 
 The Workbench comes as a package for Windows and Linux with the Engine and a real example dataset bundled; you do not need Python. [Try the demonstrator](/guide/try-the-demonstrator/) lists the packages and takes you from the download to a changed answer in about ten minutes. The [Workbench user guide](/workbench/docs/user-guide/) describes every screen.
 
-**Your data:** the app works offline and needs no account. A project is a folder you choose; your original files are copied into it unchanged and are never modified. Known issue on Windows: a [console window can flash briefly](https://github.com/FAIRmorph/fairmorph-workbench/issues/17) at start.
+**Your data:** the app works offline and needs no account. A project is a folder you choose; your original files are copied into it unchanged and are never modified.
 
 ## Use the Engine without the desktop app
 
