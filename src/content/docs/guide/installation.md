@@ -7,18 +7,9 @@ description: Try the FAIRmorph desktop app, use the Engine on its own, reproduce
 
 ## Try the desktop app
 
-Download a package from the [Workbench v0.1.4 pre-release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.4). The Engine and the example data are bundled — you do not need Python.
+The Workbench comes as a package for Windows and Linux with the Engine and a real example dataset bundled; you do not need Python. [Try the demonstrator](/guide/try-the-demonstrator/) lists the packages and takes you from the download to a changed answer in about ten minutes. The [Workbench user guide](/workbench/docs/user-guide/) describes every screen.
 
-| System | File | First start |
-| --- | --- | --- |
-| **Windows** (installer) | `FAIRmorph.Workbench_0.1.4_x64-setup.exe` | Installs for the current user, no admin rights needed. The package is not code-signed, so Windows SmartScreen may warn: choose *More info → Run anyway*. |
-| **Windows** (portable) | `FAIRmorph-Workbench-windows-portable.zip` | Unzip and start `fairmorph-workbench.exe`. Same SmartScreen note. |
-| **Linux** (Debian, Ubuntu) | `FAIRmorph.Workbench_0.1.4_amd64.deb` | `sudo apt install ./FAIRmorph.Workbench_0.1.4_amd64.deb` |
-| **Linux** (other) | `FAIRmorph.Workbench_0.1.4_amd64.AppImage` | `chmod +x FAIRmorph.Workbench_0.1.4_amd64.AppImage`, then start it. |
-
-**First steps:** enter your name, click *Start with the example* under *New project*, choose a project name and a location and create the project. The example is the published CS-PHOC seal census (CC0) with a prepared rule file in which one field, `pup_count`, is left open. Answer the questions about it, approve the prepared decisions, run, read the result and the audit, confirm the prepared dataset description and save a Darwin Core Archive. Then change the answer for empty cells and compare both runs. The [Workbench user guide](/workbench/docs/user-guide/#3-create-a-project) walks you through it with the expected figures.
-
-**Your data:** the app works offline and needs no account. A project is a folder you choose; your original files are copied into it unchanged and are never modified. Known issue on Windows: a [console window can flash briefly](https://github.com/FAIRmorph/fairmorph-workbench/issues/17) at start.
+**Your data:** the app works offline and needs no account. A project is a folder you choose; your original files are copied into it unchanged and are never modified.
 
 ## Use the Engine without the desktop app
 

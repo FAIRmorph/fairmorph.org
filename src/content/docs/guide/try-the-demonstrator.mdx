@@ -1,0 +1,131 @@
+---
+title: Try the demonstrator
+description: Install the FAIRmorph Workbench, answer the questions about one field of a real seal census, run, read the audit and change your answer – offline, in about ten minutes.
+---
+
+import { Badge } from '@astrojs/starlight/components';
+
+:::note[Proof of concept]
+The demonstrator was built for an application to Germany's [Prototype Fund](/guide/prototype-fund/). It shows one path through real data at its current depth; it is not ready for productive use.
+:::
+
+In about ten minutes you install the desktop app, answer the questions about one field of a real dataset, run, read the audit and then change your answer. At the end you have seen this for yourself: **your answer about a field is provably in the result, and nothing was changed silently.**
+
+**You need** a computer with Windows or Linux (64-bit). You do not need Python, an account or prior knowledge. After the download, everything works offline; you can disconnect from the network.
+
+**Labels in the app:** *Demonstrated* works in this proof of concept with real processing. *Prepared* was prepared once for the example, and you review and approve it. *Partial* covers only part of the planned scope. *Planned* marks a placeholder for the funded development.
+
+## 1 · Download and install
+
+*About 2 minutes* · <Badge text="Demonstrated" variant="success" />
+
+Download one package from the [Workbench v0.1.5 pre-release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.5). The Engine and the example data are included.
+
+| System | File | First start |
+| --- | --- | --- |
+| **Windows** (installer) | `FAIRmorph.Workbench_0.1.5_x64-setup.exe` | Installs for the current user, no admin rights needed. |
+| **Windows** (portable) | `FAIRmorph-Workbench-windows-portable.zip` | Unzip, then start `fairmorph-workbench.exe`. |
+| **Linux** (Debian, Ubuntu) | `FAIRmorph.Workbench_0.1.5_amd64.deb` | `sudo apt install ./FAIRmorph.Workbench_0.1.5_amd64.deb` |
+| **Linux** (other) | `FAIRmorph.Workbench_0.1.5_amd64.AppImage` | `chmod +x FAIRmorph.Workbench_0.1.5_amd64.AppImage`, then start it. |
+
+**Warnings on first start:** the pre-release is not code-signed. Windows SmartScreen may warn that the app is from an unknown publisher. Choose *More info → Run anyway*. Your browser may also ask whether to keep the download.
+
+## 2 · Start with the example
+
+*About 1 minute* · <Badge text="Demonstrated" variant="success" />
+
+1. Enter **Your name**. It goes with every confirmation you give and stays on your computer.
+2. Under **New project**, click **Start with the example**. The Workbench fills in the rule file (23 field definitions, 9 steps) and both original files.
+3. Enter a **project name**, **choose a location** and click **Create project**.
+
+The example is a real, published dataset: weekly seal census counts from Cape Shirreff, Antarctica ([CS-PHOC](https://doi.org/10.48361/gklk1u), CC0). It comes with a rule file that was prepared once for it. In that file, every field is defined except one, `pup_count`, which is left open for you.
+
+**You should see** under *Project and data*: the two original CSV files, each with its SHA-256 checksum and marked *Stored unchanged*, and the revision of the rule file. Nothing is confirmed yet.
+
+## 3 · Answer the questions about `pup_count`
+
+*About 2 minutes* · <Badge text="Demonstrated" variant="success" />
+
+Click **Answer the questions** next to `counts/pup_count`. The Workbench first shows what is in the file: **2,144 cells, 1,598 of them `0`, 200 empty**, with sample values. It does not suggest an answer. Then it asks:
+
+- **What does the field hold, and what is counted?** Optionally, the counting unit.
+- **What does `0` mean?** For example *counted, none found*, or *a measured value like any other*.
+- **What does an empty cell mean?** Either *No value recorded – stays missing, not 0*, or *None present – read as 0*. The second answer becomes a recorded conversion. You also describe the meaning in your own words.
+- **Which values are valid?** A data type and, for numbers, optional limits.
+- **What is the answer based on?** Optional, for example the dataset documentation.
+
+Answer as you think fits. The [authors' documentation](https://github.com/us-amlr/cs-phoc) describes the data if you want to check. Then click **Confirm answer as …**.
+
+**You should see** your answer confirmed as a new *answer revision*, with your name and the time. The earlier revision of the rule file stays as it was.
+
+## 4 · Approve the prepared decisions
+
+*About 1 minute* · <Badge text="Prepared" variant="default" />
+
+All other decisions are shown in a box marked *From the rule file*: field definitions, the Darwin Core mapping and the processing steps. They were prepared for this example and are not product defaults. A dashed box marks the guided dialog for every field as *Planned*. Look through them and click **Approve as a whole as …**.
+
+While a decision is unconfirmed, the Engine refuses to run with *approval required*. You can try this by starting the run before you approve.
+
+## 5 · Run and read the result
+
+*About 1 minute* · <Badge text="Demonstrated" variant="success" />
+
+Under **Run**, the Workbench names the rule file revision and your answer revision. Click **Start run**. **Result and audit** then states the result in words:
+
+- The run was verified: the Engine recomputed it from the unchanged originals and the confirmed rule file.
+- For `pup_count`: your answer revision, who confirmed it, and how many zeros were kept as `0`, how many empty cells were kept as missing or converted, how many values could not be read and how many lie outside your limits.
+
+The tabs *Per field*, *Per step* and *Entries* show the audit. Every changed, rejected or out-of-limit value appears there with file, row, column and its value before and after.
+
+What you should see depends on your answer for empty cells (the figures assume a number type):
+
+| Your answer for empty cells | Values changed | Records in the archive (step 6) |
+| --- | --- | --- |
+| *No value recorded – stays missing* | none; the 1,598 zeros stay `0`, the 200 empty cells stay missing | 16,940 occurrences |
+| *None present – read as 0* | exactly 200, each listed with its row in `cs-phoc-counts.csv` | 17,140 occurrences |
+
+## 6 · Export a Darwin Core Archive
+
+*About 1 minute* · <Badge text="Partial" variant="caution" />
+
+1. Under **Export**, check the dataset description. It was prepared from the authors' published metadata and is marked *Prepared*. Click **Confirm description as …**.
+2. Click **Create and save archive …** and choose where to save it.
+
+**You should see** the records per table: 536 events and the occurrences from the table above. The Workbench also reports how many occurrences are `absent` and `present`. This status comes from the confirmed meanings of `0`. `eml.xml` and `meta.xml` are validated against their schemas, and the EML methods section names the run and your answer revision. The archive is not checked against a GBIF profile; that is why this step is *Partial*.
+
+## 7 · Change the answer
+
+*About 2 minutes* · <Badge text="Demonstrated" variant="success" />
+
+Under **Change the answer**, click **Change the answer for counts/pup_count**. Choose the other answer for empty cells, confirm it and start a new run under **Run**.
+
+**You should see:**
+
+- a new answer revision and a new run;
+- with *None present – read as 0*, exactly the 200 empty cells converted, each listed under *Entries* with file, row and column, empty before and `0` after;
+- under **Runs of this project**, both runs side by side, each with its answer revision. The first run is unchanged; **Show** opens it again.
+
+## What you have seen
+
+- **Your answer is in the result.** Every run names the answer revision it used, and the archive's metadata names it too.
+- **Nothing changed silently.** Every value that changed is listed with its place in the original file. The originals keep their checksums.
+- **A different answer gives a new run, not a changed one.** Earlier results stay as they were.
+
+Technical checks are not scientific approval; the meaning of the data is decided by people.
+
+**Not shown yet** <Badge text="Planned" variant="note" />: the guided questions for every field (here a prepared rule file answers them), your own data beyond import, Excel and image metadata, Frictionless validation, preview, applying the rules to new files and further exports. They are the core of the [funded development (DE)](/guide/prototype-fund/).
+
+## Check it yourself
+
+- The [real-data validation](/validations/) runs the same files with the authors' documented answer and compares the result term by term with the archive the authors published.
+- The [Workbench user guide](/workbench/docs/user-guide/) describes every screen. It also describes the tests that run the example with both answers through the Engine.
+- The source code is on [GitHub](https://github.com/fairmorph).
+
+## If something does not work
+
+- **No *Start with the example*:** the app did not find its bundled example. Reinstall the package, or unzip the whole portable ZIP.
+- ***Create project* stays disabled:** enter a project name and choose a location. The project folder must not exist yet.
+- **The confirm buttons stay disabled:** enter your name on the start page.
+- **Linux, the AppImage does not start:** many distributions need FUSE 2 for AppImages (Ubuntu: package `libfuse2` or `libfuse2t64`), or use the `.deb`.
+
+More options – using the Engine on its own or building from source – are on [Installation and development](/guide/installation/).

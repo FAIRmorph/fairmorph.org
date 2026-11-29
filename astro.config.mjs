@@ -38,6 +38,7 @@ export default defineConfig({
           items: [
             { label: 'Prototype Fund application (DE)', slug: 'guide/prototype-fund' },
             { label: 'Technical implementation (DE)', slug: 'guide/prototype-fund-technical' },
+            { label: 'Try the demonstrator', slug: 'guide/try-the-demonstrator' },
             { label: 'Concept and background', slug: 'guide/overview' },
             { label: 'Installation and development', slug: 'guide/installation' },
           ],

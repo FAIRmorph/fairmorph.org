@@ -140,6 +140,29 @@ jobs:
           }
           console.log('Prototype notice, cross-links and research references verified');
           JS
+      - name: Verify the demonstrator page and its entry points
+        run: |
+          node - <<'JS'
+          import fs from 'node:fs';
+          const route = '/guide/try-the-demonstrator/';
+          if (!fs.existsSync('dist' + route + 'index.html')) throw new Error('Missing rendered route: ' + route);
+          const page = fs.readFileSync('src/content/docs/guide/try-the-demonstrator.mdx', 'utf8');
+          if (!page.includes(':::note[Proof of concept]')) throw new Error('Demonstrator page needs its proof-of-concept notice');
+          if (!/releases\/tag\/v\d+\.\d+\.\d+/.test(page)) throw new Error('Demonstrator page must link one Workbench release');
+          for (const file of [
+            'src/content/docs/index.mdx',
+            'src/content/docs/guide/installation.md',
+            'src/content/docs/guide/overview.md',
+            'src/content/docs/guide/prototype-fund.md',
+            'src/content/docs/guide/prototype-fund-technical.md'
+          ]) {
+            if (!fs.readFileSync(file, 'utf8').includes(route)) throw new Error(file + ' does not link ' + route);
+          }
+          if (!fs.readFileSync('astro.config.mjs', 'utf8').includes("slug: 'guide/try-the-demonstrator'")) {
+            throw new Error('Demonstrator page missing from the sidebar');
+          }
+          console.log('Demonstrator page and entry points verified');
+          JS
       - name: Verify CS-PHOC validation routes
         run: |
           node - <<'JS'
