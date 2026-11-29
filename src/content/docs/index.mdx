@@ -59,7 +59,7 @@ FAIRmorph is an experimental proof of concept, built to prepare an application t
   Your answer is stored as a versioned decision and reused for every new survey.
 </Card>
 
-*Design concept for the guided dialog <Badge text="Planned" variant="note" />. The demonstrator already asks such questions for one field of its example, stores each answer as a versioned decision, and every RUN refers to the answers it used.*
+*Design concept for the guided dialog <Badge text="Planned" variant="note" />. The demonstrator asks such questions for one field; every RUN refers to the answers it used.*
 
 ![Two workflows for ecological data curation: the conventional workflow relies on scripts, manual configuration and mapping, and repeated cleanup; FAIRmorph's target workflow keeps original data, guides researchers with domain-specific questions to combine, clean, describe and review, and produces understandable, reusable data.](/img/curation-workflows.svg)
 
@@ -70,9 +70,9 @@ FAIRmorph is a demonstrator, not a product yet. **Demonstrated** means: shown in
 | Area | Status | What the demonstrator shows |
 | --- | --- | --- |
 | **Engine** | <Badge text="Demonstrated" variant="success" /> | Unchanged originals with SHA-256 checksums, declarative transformations, versioned decisions, verifiable RUNs with audit records. [Engine](/engine/) |
-| **Workbench** | <Badge text="Demonstrated" variant="success" /> | Start with the bundled example, answer the questions about one field, approve the prepared decisions, run, read the result and the audit, and change the answer. Packages for Windows and Linux: [v0.1.4 pre-release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.4). [Workbench](/workbench/) |
+| **Workbench** | <Badge text="Demonstrated" variant="success" /> | Answer the questions about one field of the bundled example, approve the rest, run, read the audit and change the answer. Packages for Windows and Linux: [v0.1.4 pre-release](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.4). [Workbench](/workbench/) |
 | **Real research data** | <Badge text="Demonstrated" variant="success" /> | An independent test with a public Antarctic seal census (CS-PHOC) passes the integrity and content checks. [Validation](/validations/) |
-| **Exports** | <Badge text="Partial" variant="caution" /> | From a verified RUN: a Darwin Core Archive with EML, in the Engine and the desktop app, and a Data Package in the Engine. |
+| **Exports** | <Badge text="Partial" variant="caution" /> | From a verified RUN: Darwin Core Archive with EML (also in the desktop app) and Data Package. |
 | **Guided questions for every field, Frictionless validation, image metadata** | <Badge text="Planned" variant="note" /> | The core of the funded development. [Six-month plan (DE)](/guide/prototype-fund/) |
 
 Technical checks are not scientific approval — that decision stays with researchers.
