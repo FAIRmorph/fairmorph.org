@@ -20,6 +20,9 @@ export default defineConfig({
     starlight({
       title: 'FAIRmorph',
       description: 'Open-source desktop software that guides ecological researchers from raw field data to documented, checked and reusable data packages.',
+      components: {
+        Footer: './src/components/Footer.astro',
+      },
       customCss: [
         'katex/dist/katex.min.css',
       ],
