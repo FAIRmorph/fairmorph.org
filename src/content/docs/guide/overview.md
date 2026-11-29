@@ -45,9 +45,9 @@ Each answer becomes a **versioned decision**. FAIRmorph applies these decisions,
 | **Field meanings** | Meanings, units and interpretation notes are stored as versioned field definitions instead of relying on column names. | Demonstrated |
 | **Decisions** | Mappings and rules for zero and missing values are explicit, versioned and confirmed by a person. | Demonstrated |
 | **Processing runs (RUNs)** | Each run keeps snapshots of its inputs and configuration, result checksums and verification evidence. | Demonstrated |
-| **Guided questions** | Researchers record these decisions through questions in the desktop app instead of configuration files. | Planned |
+| **Guided questions** | Researchers record these decisions through questions in the desktop app instead of configuration files. The demonstrator asks them for one field. | Partial |
 
-A revised definition never silently changes the original observations or an earlier run; later runs explicitly refer to the revision they used. The audit does not record every single cell change on every processing path. Details: [data contracts](/engine/docs/data-contracts/) and [scope and development policy](/engine/docs/scope-and-development/).
+A revised definition never silently changes the original observations or an earlier run; later runs explicitly refer to the revision they used. The audit lists every changed, rejected and out-of-limit value with file, row and column; a value a step builds from several columns is documented by that step, not cell by cell. Details: [data contracts](/engine/docs/data-contracts/) and [scope and development policy](/engine/docs/scope-and-development/).
 
 ## Who it is for
 
@@ -67,9 +67,9 @@ Architecture, standards and the role of Frictionless are described on the [techn
 
 **Demonstrated** means shown in the proof of concept and covered by tests — not ready for productive use.
 
-- **Demonstrated:** unchanged originals, declarative transformations, versioned definitions and decisions, verifiable runs, a basic desktop workflow and the independent real-data test.
-- **Partial:** exports — a Data Package from a verified run and separate EML and Darwin Core Archive adapters.
-- **Planned:** guided questions in the desktop app, Frictionless validation, Excel and image-metadata import, exports from the app and usability tests with researchers.
+- **Demonstrated:** unchanged originals, declarative transformations, versioned definitions and decisions, verifiable runs with a value audit, the demonstrator path in the desktop app – one field answered, a changed answer as a new run – and the independent real-data test.
+- **Partial:** exports — a Darwin Core Archive with EML from a verified run, also from the desktop app, and a Data Package from the Engine.
+- **Planned:** guided questions for every field, Frictionless validation, Excel and image-metadata import, further exports and usability tests with researchers.
 
 **For researchers**, the goal is less manual preparation without giving up scientific judgment. **For data stewards**, it is inspectable definitions and review history. **For future users of the data**, it is easier interpretation and reproducible updates.
 
