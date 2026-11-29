@@ -70,7 +70,7 @@ Ein vollständiges Beispiel vom Import bis zum geprüften Lauf zeigt die [Anleit
 | --- | --- | --- |
 | **Datenverwaltung** | Demonstriert | Originale werden unverändert gespeichert und über SHA-256 identifiziert; ein lokaler Katalog verwaltet Quellen und Ergebnisse. |
 | **Verarbeitung** | Demonstriert | Deklarative Polars-Pipelines; Ergebnisse als Parquet. |
-| **Fachliche Entscheidungen** | Demonstriert | Versionierte Felddefinitionen, Zuordnungen und ausdrückliche Bestätigungen, gebunden an Verarbeitungsläufe. |
+| **Fachliche Entscheidungen** | Demonstriert | Versionierte Felddefinitionen mit Datentyp, Grenzen und Fehlwerten in einer Regeldatei; ein Verarbeitungslauf startet erst nach ausdrücklicher Bestätigung und hält die bestätigten Revisionen fest. |
 | **Prüfbarkeit** | Demonstriert | Jeder RUN dokumentiert Eingaben, Konfiguration, Ergebnisse und Prüfsummen; Integritätsprüfungen erkennen Veränderungen. |
 | **Desktop** | Demonstriert | Projekte anlegen, Quellen importieren, Pipelines ausführen, Ergebnisse und Integrität prüfen. |
 | **Distribution** | Demonstriert | Automatisierte Builds für Windows und Linux mit integrierter Engine ([v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1)); die Engine wird zusätzlich unter macOS automatisch getestet. Eine Desktop-App für macOS ist nicht Teil des MVP. |
@@ -82,7 +82,7 @@ Technische Prüfungen ersetzen keine wissenschaftliche Freigabe – die bleibt b
 
 ## 6. Erweiterbar statt maßgeschneidert
 
-- **Allgemeines Datenmodell:** Ereignisse, Beobachtungen und Messwerte nach Darwin Core (SamplingEvent, Occurrence, MeasurementOrFact) – nicht an einen Erhebungstyp gebunden.
+- **Allgemeines Datenmodell (Geplant):** Ereignisse, Beobachtungen und Messwerte angelehnt an Darwin Core (SamplingEvent, Occurrence, MeasurementOrFact) – nicht an einen Erhebungstyp gebunden. Die Zuordnung wird aus den bestätigten Feldantworten abgeleitet.
 - **Deklarative Regeln:** Verarbeitungsschritte werden beschrieben, nicht programmiert, und lassen sich auf neue Erhebungen anwenden.
 - **Maschinenlesbare Verträge:** Projekt-, Lauf- und Exportstrukturen sind als JSON Schema festgelegt ([Datenverträge](/engine/docs/data-contracts/)).
 
