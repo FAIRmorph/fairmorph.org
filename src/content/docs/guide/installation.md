@@ -16,7 +16,7 @@ Download a package from the [Workbench v0.1.1 pre-release](https://github.com/FA
 | **Linux** (Debian, Ubuntu) | `FAIRmorph.Workbench_0.1.0_amd64.deb` | `sudo apt install ./FAIRmorph.Workbench_0.1.0_amd64.deb` |
 | **Linux** (other) | `FAIRmorph.Workbench_0.1.0_amd64.AppImage` | `chmod +x FAIRmorph.Workbench_0.1.0_amd64.AppImage`, then start it. |
 
-**First steps:** create a new project, import two small CSV files, run a technical pipeline and verify the project. The [Workbench user guide](/workbench/docs/user-guide/#2-create-a-project-and-import-unchanged-source-files) walks you through it from step 2 with example files.
+**First steps:** enter your name, create a project from a prepared rule file and two small CSV files, answer the questions about one open field, approve the prepared decisions, run and read the result and the audit. The [Workbench user guide](/workbench/docs/user-guide/#3-create-a-project) walks you through it with example files.
 
 **Your data:** the app works offline and needs no account. A project is a folder you choose; your original files are copied into it unchanged and are never modified. Known issue on Windows: a [console window can flash briefly](https://github.com/FAIRmorph/fairmorph-workbench/issues/17) at start.
 
@@ -65,7 +65,7 @@ pnpm check
 pnpm tauri dev
 ```
 
-If the Engine lives elsewhere, set `FAIRMORPH_ENGINE_PYTHON` to the Python executable of its environment. Some UI labels are still German. Details: [Workbench installation](/workbench/install/).
+If the Engine lives elsewhere, set `FAIRMORPH_ENGINE_PYTHON` to the Python executable of its environment. Details: [Workbench installation](/workbench/install/).
 
 ### This website
 
