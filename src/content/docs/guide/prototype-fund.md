@@ -77,6 +77,8 @@ Der Demonstrator ist noch kein nutzbares Produkt. **Demonstriert** heißt: im Pr
 
 Die Engine läuft auch unter macOS und wird dort automatisch getestet; eine Desktop-App für macOS ist nicht Teil des MVP.
 
+Selbst ausprobieren: [Demonstrator in etwa zehn Minuten](/guide/try-the-demonstrator/) (Englisch) – vom Download bis zur geänderten Antwort.
+
 ## Was in sechs Fördermonaten entstehen soll
 
 | Monat | Ergebnis |

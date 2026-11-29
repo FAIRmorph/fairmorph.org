@@ -80,6 +80,8 @@ Ein vollständiges Beispiel vom Import bis zum geprüften Lauf zeigt die [Anleit
 
 Technische Prüfungen ersetzen keine wissenschaftliche Freigabe – die bleibt bei den Forschenden.
 
+Selbst ausprobieren: [Demonstrator in etwa zehn Minuten](/guide/try-the-demonstrator/) (Englisch) – vom Download bis zur geänderten Antwort.
+
 ## 6. Erweiterbar statt maßgeschneidert
 
 - **Allgemeines Datenmodell (Geplant):** Ereignisse, Beobachtungen und Messwerte angelehnt an Darwin Core (SamplingEvent, Occurrence, MeasurementOrFact) – nicht an einen Erhebungstyp gebunden. Die Zuordnung wird aus den bestätigten Feldantworten abgeleitet.

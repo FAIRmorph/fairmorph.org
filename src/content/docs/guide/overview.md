@@ -76,6 +76,7 @@ Architecture, standards and the role of Frictionless are described on the [techn
 ## Explore the documentation
 
 - [Prototype Fund application](/guide/prototype-fund/) and [technical implementation](/guide/prototype-fund-technical/) (German) — plan, milestones and evidence
-- [Installation](/guide/installation/) — try the desktop app or use the Engine on its own
+- [Try the demonstrator](/guide/try-the-demonstrator/) — from download to a changed answer in about ten minutes
+- [Installation](/guide/installation/) — use the Engine on its own or build from source
 - [Engine](/engine/) and [Workbench user guide](/workbench/docs/user-guide/)
 - [Independent real-data validation](/validations/)
