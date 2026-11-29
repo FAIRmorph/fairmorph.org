@@ -75,7 +75,7 @@ Der Demonstrator ist noch kein nutzbares Produkt. **Demonstriert** heißt: im Pr
 | **Exporte** | Teilweise | Data Package aus einem geprüften Lauf; getrennte Adapter für EML und Darwin Core Archive |
 | **Geführte Fragen, Frictionless-Prüfung, Excel und Bildmetadaten** | Geplant | Kern der Förderphase |
 
-macOS ist nicht Teil des MVP.
+Die Engine läuft auch unter macOS und wird dort automatisch getestet; eine Desktop-App für macOS ist nicht Teil des MVP.
 
 ## Was in sechs Fördermonaten entstehen soll
 

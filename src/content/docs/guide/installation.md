@@ -3,7 +3,7 @@ title: Installation and development
 description: Try the FAIRmorph desktop app, use the Engine on its own, reproduce the real-data validation or set up a development environment.
 ---
 
-**FAIRmorph is a demonstrator** built for an application to Germany's Prototype Fund. You can install and try it, but it is not ready for productive use. It runs on **Windows and Linux**; macOS is not part of the MVP.
+**FAIRmorph is a demonstrator** built for an application to Germany's Prototype Fund. You can install and try it, but it is not ready for productive use. The desktop app runs on **Windows and Linux**; the Engine also runs on **macOS**. A macOS desktop app is not part of the MVP.
 
 ## Try the desktop app
 
@@ -22,7 +22,7 @@ Download a package from the [Workbench v0.1.1 pre-release](https://github.com/FA
 
 ## Use the Engine without the desktop app
 
-The Engine is a Python package with a command-line interface and a Python API — for data stewards and developers who want to use FAIRmorph in their own workflows. It requires **Python 3.11 or later**:
+The Engine is a Python package with a command-line interface and a Python API — for data stewards and developers who want to use FAIRmorph in their own workflows. It requires **Python 3.11 or later** and is tested on Linux, Windows and macOS (Apple Silicon):
 
 ```bash
 python -m venv .venv
