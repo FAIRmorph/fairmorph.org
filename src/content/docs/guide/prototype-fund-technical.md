@@ -34,7 +34,7 @@ FAIRmorph erfindet keine eigenen Austauschformate, sondern setzt etablierte Open
 | --- | --- | --- |
 | **[Polars](https://pola.rs/)** | Tabellenoperationen: filtern, verbinden, umstrukturieren | Demonstriert |
 | **[JSON Schema](https://json-schema.org/) und SQLite** | Maschinenlesbare Datenverträge und lokaler Projektkatalog | Demonstriert |
-| **[Darwin Core Archive](https://dwc.tdwg.org/text/) und [EML](https://eml.ecoinformatics.org/)** | Getrennte Export-Adapter der Engine | Teilweise |
+| **[Darwin Core Archive](https://dwc.tdwg.org/text/) und [EML](https://eml.ecoinformatics.org/)** | Export aus einem geprüften RUN, abgeleitet aus der Darwin-Core-Zuordnung der Regeldatei und den bestätigten Datensatzangaben | Teilweise |
 | **[Frictionless](https://frictionlessdata.io/)** | Technische Beschreibung und Validierung als Data Package mit Table Schemas | Geplant |
 | **[OpenRefine](https://openrefine.org/), [Open Data Editor](https://opendataeditor.okfn.org/), [GBIF IPT](https://www.gbif.org/ipt)** | Ergänzende Werkzeuge für Bereinigung, Tabellenprüfung und Veröffentlichung | FAIRmorph übernimmt die vorgelagerte, dokumentierte Aufbereitung |
 
@@ -69,12 +69,12 @@ Ein vollständiges Beispiel vom Import bis zum geprüften Lauf zeigt die [Anleit
 | Bereich | Stand | Nachweis |
 | --- | --- | --- |
 | **Datenverwaltung** | Demonstriert | Originale werden unverändert gespeichert und über SHA-256 identifiziert; ein lokaler Katalog verwaltet Quellen und Ergebnisse. |
-| **Verarbeitung** | Demonstriert | Deklarative Polars-Pipelines; Ergebnisse als Parquet. |
+| **Verarbeitung** | Demonstriert | Deklarative Verarbeitungsschritte mit Polars; Ergebnisse als Parquet; jeder geänderte, abgelehnte oder außerhalb der Grenzen liegende Wert wird mit Datei, Zeile und Spalte protokolliert. |
 | **Fachliche Entscheidungen** | Demonstriert | Versionierte Felddefinitionen mit Datentyp, Grenzen und Fehlwerten in einer Regeldatei; ein Verarbeitungslauf startet erst nach ausdrücklicher Bestätigung und hält die bestätigten Revisionen fest. |
 | **Prüfbarkeit** | Demonstriert | Jeder RUN dokumentiert Eingaben, Konfiguration, Ergebnisse und Prüfsummen; Integritätsprüfungen erkennen Veränderungen. |
-| **Desktop** | Demonstriert | Projekte anlegen, Quellen importieren, Pipelines ausführen, Ergebnisse und Integrität prüfen. |
-| **Distribution** | Demonstriert | Automatisierte Builds für Windows und Linux mit integrierter Engine ([v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1)); die Engine wird zusätzlich unter macOS automatisch getestet. Eine Desktop-App für macOS ist nicht Teil des MVP. |
-| **Exporte** | Teilweise | Data Package aus einem geprüften RUN; getrennte Adapter für EML und Darwin Core Archive. |
+| **Desktop** | Demonstriert | Der Demonstrator-Ablauf mit dem mitgelieferten Beispiel: Fragen zu einem offenen Feld beantworten, vorbereitete Entscheidungen freigeben, verarbeiten, Ergebnis und Audit lesen, Antwort ändern und beide Läufe vergleichen. |
+| **Distribution** | Demonstriert | Automatisierte Builds für Windows und Linux mit integrierter Engine und Beispieldaten ([v0.1.4](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.4)); die Engine wird zusätzlich unter macOS automatisch getestet. Eine Desktop-App für macOS ist nicht Teil des MVP. |
+| **Exporte** | Teilweise | Aus einem geprüften RUN: Darwin Core Archive mit EML (auch in der Desktop-Anwendung), `occurrenceStatus` aus der bestätigten Bedeutung von Null; Data Package aus der Engine. |
 
 **Test mit realen Daten:** Ein eigenständiges Validierungsprojekt verarbeitet die öffentliche CS-PHOC-Robbenzählung mit der Engine und vergleicht das Ergebnis unabhängig mit den Originaldaten. Integritäts- und Inhaltsprüfung sind bestanden; der Test läuft automatisch in der CI und lässt sich vollständig reproduzieren. [Ergebnis und Reproduktion](/validations/).
 
