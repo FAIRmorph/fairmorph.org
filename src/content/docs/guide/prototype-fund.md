@@ -59,7 +59,7 @@ Das Neue ist der durchgängige, geführte Weg: Fachliche Angaben werden einmal e
 
 ## 5. Übertragbar auf andere Daten
 
-FAIRmorph ist nicht auf einen Datensatz zugeschnitten. Die Engine arbeitet mit einem allgemeinen Ereignis- und Beobachtungsmodell nach Darwin Core, deklarativen Verarbeitungsregeln und erweiterbaren Profilen. Der erste Test nutzt eine Robbenzählung; während der Förderung kommt mindestens ein weiterer, unabhängiger Datensatz hinzu.
+FAIRmorph ist nicht auf einen Datensatz zugeschnitten. Die Engine arbeitet mit bestätigten Feldbedeutungen und deklarativen Verarbeitungsregeln in einer Regeldatei, nicht mit festen Annahmen über einen Datensatz. Ein allgemeines Ereignis- und Beobachtungsmodell angelehnt an Darwin Core ist für die Förderphase geplant. Der erste Test nutzt eine Robbenzählung; während der Förderung kommt mindestens ein weiterer, unabhängiger Datensatz hinzu.
 
 Die Engine lässt sich ohne Desktop-Anwendung über Kommandozeile oder Python nutzen – zum Beispiel in bestehenden Abläufen des Forschungsdatenmanagements.
 
@@ -70,10 +70,10 @@ Der Demonstrator ist noch kein nutzbares Produkt. **Demonstriert** heißt: im Pr
 | Baustein | Stand | Was der Demonstrator zeigt |
 | --- | --- | --- |
 | **Engine** | Demonstriert | Unveränderte Originale mit SHA-256-Prüfsummen, deklarative Transformationen, versionierte Entscheidungen, überprüfbare Verarbeitungsläufe mit Audit-Informationen |
-| **Workbench** | Demonstriert | Projekt anlegen, Dateien importieren, Verarbeitung ausführen, Integrität prüfen. Installationspakete für Windows und Linux: [v0.1.1](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.1) |
+| **Workbench** | Demonstriert | Mit dem mitgelieferten Beispiel die Fragen zu einem Feld beantworten, die übrigen Entscheidungen freigeben, verarbeiten, Ergebnis und Audit lesen und die Antwort ändern. Installationspakete für Windows und Linux: [v0.1.4](https://github.com/FAIRmorph/fairmorph-workbench/releases/tag/v0.1.4) |
 | **Test mit realen Daten** | Demonstriert | Eine unabhängige Prüfung mit einer öffentlichen antarktischen Robbenzählung (CS-PHOC) besteht die Integritäts- und Inhaltsprüfungen. [Validierung](/validations/) |
-| **Exporte** | Teilweise | Data Package aus einem geprüften Lauf; getrennte Adapter für EML und Darwin Core Archive |
-| **Geführte Fragen, Frictionless-Prüfung, Excel und Bildmetadaten** | Geplant | Kern der Förderphase |
+| **Exporte** | Teilweise | Aus einem geprüften Lauf: Darwin Core Archive mit EML (auch in der Desktop-Anwendung) und Data Package |
+| **Geführte Fragen zu jedem Feld, Frictionless-Prüfung, Excel und Bildmetadaten** | Geplant | Kern der Förderphase |
 
 Die Engine läuft auch unter macOS und wird dort automatisch getestet; eine Desktop-App für macOS ist nicht Teil des MVP.
 
