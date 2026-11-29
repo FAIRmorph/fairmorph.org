@@ -31,13 +31,11 @@ jobs:
           for (const url of [
             '/engine/install/',
             '/engine/docs/user-guide/',
-            '/engine/docs/project-driven-run/',
             '/engine/docs/api-reference/',
             '/engine/docs/architecture/',
-            '/engine/docs/data-contracts/',
             '/engine/docs/operations/',
             '/engine/docs/run-recovery/',
-            '/engine/docs/scope-and-development/',
+            '/spec/',
             '/engine/'
           ]) {
             if (!index.includes('](' + url + ')')) throw new Error('Missing transformed link in docs index: ' + url);
@@ -69,7 +67,7 @@ jobs:
           for (const file of pages) {
             const text = fs.readFileSync(file, 'utf8');
             for (const [, href] of text.matchAll(/\]\((\/[^)#]+)(?:#[^)]*)?\)/g)) {
-              if (!href.startsWith('/engine/') && !href.startsWith('/workbench/') && !href.startsWith('/validations/') && !href.startsWith('/guide/')) continue;
+              if (!['/engine/', '/workbench/', '/validations/', '/guide/', '/spec/'].some(prefix => href.startsWith(prefix))) continue;
               const output = 'dist' + (href.endsWith('/') ? href : href + '/') + 'index.html';
               if (!fs.existsSync(output)) missing.push(file + ': ' + href);
             }
@@ -101,7 +99,7 @@ jobs:
             if (!page.includes('title: "Overview"')) throw new Error('Repeated root title in ' + section);
           }
           const nav = fs.readFileSync('astro.config.mjs', 'utf8');
-          for (const label of ['Project', 'Engine', 'Workbench', 'Validations']) {
+          for (const label of ['Project', 'Engine', 'Workbench', 'Validations', 'Specification v0.1']) {
             if (!nav.includes("label: '" + label + "'")) throw new Error('Missing navigation label ' + label);
           }
           console.log('Single H1 verified on ' + pages.length + ' published HTML pages');
@@ -176,6 +174,27 @@ jobs:
           }
           console.log('CS-PHOC validation routes present');
           JS
+      - name: Verify the specification routes and entry points
+        run: |
+          node - <<'JS'
+          import fs from 'node:fs';
+          // Published from the Engine's docs/spec/ at /spec/, not under /engine/.
+          const chapters = ['01-overview', '02-principles', '03-development-policy', '04-architecture',
+            '05-lifecycles', '06-domain-model', '07-contracts', '08-exports', '09-quality-and-evidence',
+            '10-architecture-decisions', '11-glossary'];
+          for (const route of ['/spec/', ...chapters.map(chapter => '/spec/' + chapter + '/')]) {
+            if (!fs.existsSync('dist' + route + 'index.html')) throw new Error('Missing specification route: ' + route);
+          }
+          if (fs.existsSync('dist/engine/docs/spec/')) throw new Error('Specification also published under /engine/docs/spec/');
+          const index = fs.readFileSync('src/content/docs/spec/index.md', 'utf8');
+          for (const chapter of chapters) {
+            if (!index.includes('](/spec/' + chapter + '/)')) throw new Error('Specification index does not link ' + chapter);
+          }
+          for (const file of ['src/content/docs/engine/index.md', 'src/content/docs/engine/docs/index.md', 'src/content/docs/guide/overview.md']) {
+            if (!fs.readFileSync(file, 'utf8').includes('](/spec/)')) throw new Error(file + ' does not link /spec/');
+          }
+          console.log('Specification routes and entry points verified');
+          JS
       - name: Check all three sources and navigation pages
         run: |
           node - <<'JS'
@@ -190,8 +209,11 @@ jobs:
           for (const f of ['src/content/docs/index.mdx', 'src/content/docs/guide/overview.md']) {
             if (!fs.existsSync(f)) throw new Error('Missing portal-owned page: ' + f);
           }
+          if (!/^[0-9a-f]{40}$/.test(revisions.spec?.commit || '') || revisions.spec.pages < 12) {
+            throw new Error('Specification not synced from the Engine');
+          }
           const nav = fs.readFileSync('astro.config.mjs', 'utf8');
-          for (const id of ['engine', 'workbench', 'validations']) {
+          for (const id of ['engine', 'workbench', 'validations', 'spec']) {
             if (!nav.includes("directory: '" + id + "'")) throw new Error('No dynamic navigation for ' + id);
           }
           JS

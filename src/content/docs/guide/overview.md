@@ -47,7 +47,7 @@ Each answer becomes a **versioned decision**. FAIRmorph applies these decisions,
 | **Processing runs (RUNs)** | Each run keeps snapshots of its inputs and configuration, result checksums and verification evidence. | Demonstrated |
 | **Guided questions** | Researchers record these decisions through questions in the desktop app instead of configuration files. The demonstrator asks them for one field. | Partial |
 
-A revised definition never silently changes the original observations or an earlier run; later runs explicitly refer to the revision they used. The audit lists every changed, rejected and out-of-limit value with file, row and column; a value a step builds from several columns is documented by that step, not cell by cell. Details: [data contracts](/engine/docs/data-contracts/) and [scope and development policy](/engine/docs/scope-and-development/).
+A revised definition never silently changes the original observations or an earlier run; later runs explicitly refer to the revision they used. The audit lists every changed, rejected and out-of-limit value with file, row and column; a value a step builds from several columns is documented by that step, not cell by cell. Details: [lifecycles](/spec/05-lifecycles/) and [development policy](/spec/03-development-policy/) in the FAIRmorph Specification.
 
 ## Who it is for
 
@@ -80,3 +80,4 @@ Architecture, standards and the role of Frictionless are described on the [techn
 - [Installation](/guide/installation/) — use the Engine on its own or build from source
 - [Engine](/engine/) and [Workbench user guide](/workbench/docs/user-guide/)
 - [Independent real-data validation](/validations/)
+- [FAIRmorph Specification v0.1](/spec/) — what FAIRmorph does and guarantees, what is planned, and why it is built this way

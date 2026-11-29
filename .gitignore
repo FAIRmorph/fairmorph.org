@@ -25,3 +25,4 @@ pnpm-debug.log*
 src/content/docs/engine/
 src/content/docs/workbench/
 src/content/docs/validations/
+src/content/docs/spec/
