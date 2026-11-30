@@ -1,5 +1,5 @@
 ---
-title: "FAIRmorph – Forschungsdaten für die Nachnutzung vorbereiten"
+title: "FAIRmorph – Bringt Forschungsdaten in Form"
 description: "Wie FAIRmorph Forschende lokal und ohne Programmierung von ökologischen Rohdaten zu geprüften, nachnutzbaren Datenpaketen führen soll – Stand des Proof of Concept und Plan für sechs Fördermonate."
 ---
 
