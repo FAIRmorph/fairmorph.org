@@ -68,7 +68,7 @@ export default defineConfig({
           ],
         },
         {
-          // Collapsed except on its own pages; the chapters follow the Engine's docs/spec/.
+          // Collapsed except on its own pages; the chapters follow spec/ of fairmorph-specification.
           label: 'Specification v0.2',
           collapsed: true,
           items: [{ autogenerate: { directory: 'spec' } }],
