@@ -86,8 +86,11 @@ function placement(source, file) {
   return { base: source.id, relative: file };
 }
 
-function titleFor(text, source, relative) {
-  if (relative === 'README.md') return 'Overview';
+// A repository's landing page is titled with the repository's name, so a reader
+// coming from the navigation sees which repository the page is about. A section
+// of its own (the specification) keeps "Overview" as the title of its index.
+function titleFor(text, source, base, relative) {
+  if (relative === 'README.md') return base === source.id ? source.label : 'Overview';
   const heading = text.match(/^#\s+(.+)$/m)?.[1]?.trim();
   if (heading) return heading.replace(/\*\*/g, '').replace(/`/g, '');
   return path.posix.basename(relative, '.md').replace(/[-_]/g, ' ');
@@ -150,7 +153,7 @@ for (const source of SOURCES) {
     const { base, relative } = included.get(file);
     const output = path.join(CONTENT_ROOT, base, publishedPath(relative));
     let text = fs.readFileSync(path.join(root, file), 'utf8');
-    const title = titleFor(text, source, relative);
+    const title = titleFor(text, source, base, relative);
     text = updateLinks(text, file, included, source);
     text = removeDuplicateHeading(text);
     text = ensureFrontmatter(text, title, source, sha);

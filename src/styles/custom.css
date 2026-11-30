@@ -1,0 +1,9 @@
+/* Homepage: more room between the proof-of-concept notice and the text below it. */
+:root[data-has-hero] .sl-markdown-content > .starlight-aside {
+  margin-bottom: 2.5rem;
+}
+
+/* Homepage: room between the outlook card and the illustration below it. */
+:root[data-has-hero] .sl-markdown-content > article.card {
+  margin-bottom: 2.5rem;
+}

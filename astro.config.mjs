@@ -29,6 +29,7 @@ export default defineConfig({
       },
       customCss: [
         'katex/dist/katex.min.css',
+        './src/styles/custom.css',
       ],
       social: [
         {
@@ -37,35 +38,42 @@ export default defineConfig({
           href: 'https://github.com/fairmorph',
         },
       ],
-      // Every upstream README and Markdown guide is mirrored automatically.
-      // Autogenerate ensures newly added upstream pages appear without a portal PR.
+      // A short sidebar with the main pages only. Every other mirrored page is
+      // still published and linked from the overview page of its section.
       sidebar: [
         {
-          label: 'Project',
+          label: 'Get started',
           items: [
-            { label: 'Prototype Fund application (DE)', slug: 'guide/prototype-fund' },
-            { label: 'Technical implementation (DE)', slug: 'guide/prototype-fund-technical' },
-            { label: 'Try the demonstrator', slug: 'guide/try-the-demonstrator' },
+            { label: 'Prototype Fund (DE)', slug: 'guide/prototype-fund' },
             { label: 'Concept and background', slug: 'guide/overview' },
-            { label: 'Installation and development', slug: 'guide/installation' },
+            { label: 'Try the demonstrator', slug: 'guide/try-the-demonstrator' },
+            { label: 'Installation', slug: 'guide/installation' },
           ],
         },
         {
           label: 'Engine',
-          items: [{ autogenerate: { directory: 'engine' } }],
+          items: [
+            { label: 'Overview', slug: 'engine' },
+            { label: 'Installation', slug: 'engine/install' },
+            { label: 'User guide', slug: 'engine/docs/user-guide' },
+            { label: 'CLI and Python API', slug: 'engine/docs/api-reference' },
+          ],
         },
         {
           label: 'Workbench',
-          items: [{ autogenerate: { directory: 'workbench' } }],
+          items: [
+            { label: 'Overview', slug: 'workbench' },
+            { label: 'Installation', slug: 'workbench/install' },
+            { label: 'User guide', slug: 'workbench/docs/user-guide' },
+          ],
         },
         {
-          label: 'Validations',
-          items: [{ autogenerate: { directory: 'validations' } }],
-        },
-        {
+          // Collapsed except on its own pages; the chapters follow the Engine's docs/spec/.
           label: 'Specification v0.2',
+          collapsed: true,
           items: [{ autogenerate: { directory: 'spec' } }],
         },
+        { label: 'Tested on real data', link: '/validations/' },
       ],
     }),
   ],
