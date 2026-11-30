@@ -63,7 +63,7 @@ export default defineConfig({
           items: [{ autogenerate: { directory: 'validations' } }],
         },
         {
-          label: 'Specification v0.1',
+          label: 'Specification v0.2',
           items: [{ autogenerate: { directory: 'spec' } }],
         },
       ],
