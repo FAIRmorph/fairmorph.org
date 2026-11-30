@@ -218,7 +218,7 @@ jobs:
         run: |
           node - <<'JS'
           import fs from 'node:fs';
-          // Published from the Engine's docs/spec/ at /spec/, not under /engine/.
+          // Published from spec/ of fairmorph-specification at /spec/, not under /engine/.
           const chapters = ['01-overview', '02-principles', '03-development-policy', '04-architecture',
             '05-lifecycles', '06-domain-model', '07-contracts', '08-exports', '09-quality-and-evidence',
             '10-architecture-decisions', '11-glossary'];
@@ -249,8 +249,9 @@ jobs:
           for (const f of ['src/content/docs/index.mdx', 'src/content/docs/guide/overview.md']) {
             if (!fs.existsSync(f)) throw new Error('Missing portal-owned page: ' + f);
           }
-          if (!/^[0-9a-f]{40}$/.test(revisions.spec?.commit || '') || revisions.spec.pages < 12) {
-            throw new Error('Specification not synced from the Engine');
+          if (!/^[0-9a-f]{40}$/.test(revisions.spec?.commit || '') || revisions.spec.pages < 12
+              || revisions.spec.repository !== 'https://github.com/FAIRmorph/fairmorph-specification') {
+            throw new Error('Specification not synced from fairmorph-specification');
           }
           const nav = fs.readFileSync('astro.config.mjs', 'utf8');
           if (!nav.includes("directory: 'spec'")) throw new Error('No dynamic navigation for the specification');

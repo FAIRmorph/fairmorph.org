@@ -1,5 +1,5 @@
 /**
- * Sync the CURRENT public documentation of all three FAIRmorph repositories.
+ * Sync the CURRENT public documentation of the FAIRmorph repositories.
  * No cross-repository access token is needed.
  *
  * Every npm run prepare-docs / build / dev fetches origin/main.
@@ -7,8 +7,8 @@
  *
  * The portal's own src/content/docs/index.mdx and guide/* are NEVER touched.
  *
- * A source may publish one of its folders as a section of its own: the FAIRmorph
- * Specification lives in the Engine's docs/spec/ and is published at /spec/.
+ * A source may publish only one of its folders: the FAIRmorph Specification is the
+ * spec/ folder of fairmorph-specification and is published at /spec/.
  */
 import fs from 'fs-extra';
 import path from 'node:path';
@@ -18,13 +18,17 @@ const ROOT = process.cwd();
 const SOURCE_CACHE = path.join(ROOT, '.docs-upstream');
 const CONTENT_ROOT = path.join(ROOT, 'src/content/docs');
 const SOURCES = [
-  {
-    id: 'engine', label: 'FAIRmorph Engine', url: 'https://github.com/FAIRmorph/fairmorph-engine.git',
-    sections: [{ id: 'spec', label: 'FAIRmorph Specification', directory: 'docs/spec' }],
-  },
+  { id: 'engine', label: 'FAIRmorph Engine', url: 'https://github.com/FAIRmorph/fairmorph-engine.git' },
   { id: 'workbench', label: 'FAIRmorph Workbench', url: 'https://github.com/FAIRmorph/fairmorph-workbench.git' },
   { id: 'validations', label: 'FAIRmorph Validations', url: 'https://github.com/FAIRmorph/fairmorph-validations.git' },
+  {
+    id: 'spec', label: 'FAIRmorph Specification', url: 'https://github.com/FAIRmorph/fairmorph-specification.git',
+    directory: 'spec',
+  },
 ];
+// Links to a synced page on GitHub (another repository's docs, for example the
+// specification) are published as links to its route on this site.
+const GITHUB_BLOB = /^https:\/\/github\.com\/FAIRmorph\/([^/]+)\/blob\/main\/(.+)$/;
 
 function git(...args) {
   return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -75,41 +79,43 @@ function documentationUrl(base, relative, fragment = '') {
   return normalized + (fragment ? '#' + fragment : '');
 }
 
-// Where a Markdown file of a source is published: its own section (for example
-// docs/spec/ at /spec/) or the source's section, and the path inside it.
+// Where a Markdown file of a source is published: the source's section, and the
+// path inside it (inside the published folder, if the source names one).
 function placement(source, file) {
-  for (const section of source.sections ?? []) {
-    if (file.startsWith(section.directory + '/')) {
-      return { base: section.id, relative: file.slice(section.directory.length + 1) };
-    }
-  }
-  return { base: source.id, relative: file };
+  const relative = source.directory ? file.slice(source.directory.length + 1) : file;
+  return { base: source.id, relative };
+}
+
+function repositoryOf(source) {
+  return source.url.replace(/\.git$/, '');
 }
 
 // A repository's landing page is titled with the repository's name, so a reader
-// coming from the navigation sees which repository the page is about. A section
-// of its own (the specification) keeps "Overview" as the title of its index.
-function titleFor(text, source, base, relative) {
-  if (relative === 'README.md') return base === source.id ? source.label : 'Overview';
+// coming from the navigation sees which repository the page is about. A published
+// folder (the specification) keeps "Overview" as the title of its index.
+function titleFor(text, source, relative) {
+  if (relative === 'README.md') return source.directory ? 'Overview' : source.label;
   const heading = text.match(/^#\s+(.+)$/m)?.[1]?.trim();
   if (heading) return heading.replace(/\*\*/g, '').replace(/`/g, '');
   return path.posix.basename(relative, '.md').replace(/[-_]/g, ' ');
 }
 
-function updateLinks(text, relative, included, source) {
-  // `included` maps every published repository path to its site route.
+function updateLinks(text, relative, source, published) {
+  // `published` maps each repository to the map from its published paths to site routes.
   return text.replace(/\]\(([^)]+)\)/g, (full, target) => {
-    if (/^(https?:|mailto:|#|\/)/i.test(target)) return full;
-    const [file, fragment] = target.split('#', 2);
-    if (!file) return full;
-    const absolute = path.posix.normalize(path.posix.join(path.posix.dirname(relative), file));
-    if (included.has(absolute)) {
-      const { base, relative: inside } = included.get(absolute);
-      return '](' + documentationUrl(base, inside, fragment) + ')';
+    const [address, fragment] = target.split('#', 2);
+    const blob = address.match(GITHUB_BLOB);
+    if (blob) {
+      const route = published.get('https://github.com/FAIRmorph/' + blob[1])?.get(blob[2]);
+      return route ? '](' + documentationUrl(route.base, route.relative, fragment) + ')' : full;
     }
+    if (/^(https?:|mailto:|#|\/)/i.test(target)) return full;
+    if (!address) return full;
+    const absolute = path.posix.normalize(path.posix.join(path.posix.dirname(relative), address));
+    const route = published.get(repositoryOf(source)).get(absolute);
+    if (route) return '](' + documentationUrl(route.base, route.relative, fragment) + ')';
     // Assets and non-Markdown files remain in the authoritative repository.
-    const origin = source.url.replace(/\.git$/, '');
-    return '](' + origin + '/blob/main/' + absolute + (fragment ? '#' + fragment : '') + ')';
+    return '](' + repositoryOf(source) + '/blob/main/' + absolute + (fragment ? '#' + fragment : '') + ')';
   });
 }
 
@@ -129,10 +135,11 @@ function ensureFrontmatter(text, title, source, sha) {
 }
 
 fs.ensureDirSync(SOURCE_CACHE);
-const revisions = {};
-for (const source of SOURCES) {
+// First every source is fetched and its pages are placed, so that a page can link to
+// the pages of every other source; then the pages are written.
+const synced = SOURCES.map(source => {
   const { root, sha } = currentCheckout(source);
-  const paths = collectMarkdown(root);
+  const paths = collectMarkdown(root, source.directory ?? '');
   const included = new Map(paths.map(file => [file, placement(source, file)]));
   // If both docs/README.md and docs/index.md exist, prefer the longer docs README as section index.
   const outputNames = new Set();
@@ -144,28 +151,30 @@ for (const source of SOURCES) {
     outputNames.add(outputName);
     return true;
   });
-  if (!selected.includes('README.md')) throw new Error(source.id + ' repository has no root README.md');
+  const index = path.posix.join(source.directory ?? '', 'README.md');
+  if (!selected.includes(index)) throw new Error(source.id + ' repository has no ' + index);
+  return { source, root, sha, included, selected };
+});
+const published = new Map(synced.map(({ source, included }) => [repositoryOf(source), included]));
+const revisions = {};
+for (const { source, root, sha, included, selected } of synced) {
   // Remove stale pages from earlier builds after a source document is renamed/deleted.
-  for (const base of [source.id, ...(source.sections ?? []).map(section => section.id)]) {
-    fs.removeSync(path.join(CONTENT_ROOT, base));
-  }
+  fs.removeSync(path.join(CONTENT_ROOT, source.id));
   for (const file of selected) {
     const { base, relative } = included.get(file);
     const output = path.join(CONTENT_ROOT, base, publishedPath(relative));
     let text = fs.readFileSync(path.join(root, file), 'utf8');
-    const title = titleFor(text, source, base, relative);
-    text = updateLinks(text, file, included, source);
+    const title = titleFor(text, source, relative);
+    text = updateLinks(text, file, source, published);
     text = removeDuplicateHeading(text);
     text = ensureFrontmatter(text, title, source, sha);
     fs.ensureDirSync(path.dirname(output));
     fs.writeFileSync(output, text, 'utf8');
   }
-  const repository = source.url.replace(/\.git$/, '');
-  const count = base => selected.filter(file => included.get(file).base === base).length;
-  revisions[source.id] = { repository, commit: sha, pages: count(source.id) };
-  for (const section of source.sections ?? []) {
-    revisions[section.id] = { repository, directory: section.directory, commit: sha, pages: count(section.id) };
-  }
+  revisions[source.id] = {
+    repository: repositoryOf(source), ...(source.directory ? { directory: source.directory } : {}),
+    commit: sha, pages: selected.length,
+  };
   console.log('Synced ' + source.id + ': ' + selected.length + ' Markdown pages from ' + sha.slice(0, 12));
 }
 // Generated provenance is a build artifact, not an authored documentation page.
