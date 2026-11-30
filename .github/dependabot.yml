@@ -1,0 +1,32 @@
+# Dependabot version updates.
+# Minor and patch updates arrive grouped per ecosystem once a week; a major
+# update arrives in its own pull request.
+# Named groups (packages released together) also bundle major updates.
+# A cooldown skips releases younger than three days.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
