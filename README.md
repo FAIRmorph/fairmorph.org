@@ -63,7 +63,7 @@ Generated sections should not be hand-edited or committed. Fix factual mistakes 
 
 ## Build and verification
 
-The [Docs check workflow](.github/workflows/check-docs.yml) validates the fetched current docs and builds the complete site on pull requests. [Deploy documentation](.github/workflows/deploy-docs.yml) builds the same content before publication. A failed upstream fetch or missing README fails the build: it does **not** silently skip a documentation section.
+The [Docs check workflow](.github/workflows/check-docs.yml) validates the fetched current docs and builds the complete site on every pull request and every push to `main`. [Deploy documentation](.github/workflows/deploy-docs.yml) builds the same content before publication. A failed upstream fetch or missing README fails the build: it does **not** silently skip a documentation section.
 
 FAIRmorph is a **technical proof of concept for Germany’s Prototype Fund**, not an automatically approved scientific publication system. The Engine has no AI runtime requirement, the Workbench does not yet expose every scientific mapping/review workflow, and the CS-PHOC validation repository's three output formats are **dataset-specific test exports**. The portal's [concept page](src/content/docs/guide/overview.md) explains these boundaries.
 
