@@ -99,7 +99,7 @@ jobs:
             if (!page.includes('title: "Overview"')) throw new Error('Repeated root title in ' + section);
           }
           const nav = fs.readFileSync('astro.config.mjs', 'utf8');
-          for (const label of ['Project', 'Engine', 'Workbench', 'Validations', 'Specification v0.1']) {
+          for (const label of ['Project', 'Engine', 'Workbench', 'Validations', 'Specification v0.2']) {
             if (!nav.includes("label: '" + label + "'")) throw new Error('Missing navigation label ' + label);
           }
           console.log('Single H1 verified on ' + pages.length + ' published HTML pages');

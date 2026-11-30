@@ -80,4 +80,4 @@ Architecture, standards and the role of Frictionless are described on the [techn
 - [Installation](/guide/installation/) — use the Engine on its own or build from source
 - [Engine](/engine/) and [Workbench user guide](/workbench/docs/user-guide/)
 - [Independent real-data validation](/validations/)
-- [FAIRmorph Specification v0.1](/spec/) — what FAIRmorph does and guarantees, what is planned, and why it is built this way
+- [FAIRmorph Specification v0.2](/spec/) — what FAIRmorph does and guarantees, what is planned, and why it is built this way
