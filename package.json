@@ -23,5 +23,8 @@
   },
   "devDependencies": {
     "fs-extra": "^11.4.1"
+  },
+  "overrides": {
+    "katex": "$katex"
   }
 }
