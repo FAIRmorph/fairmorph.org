@@ -27,39 +27,25 @@ FAIRmorph is an experimental proof of concept, built to prepare an application t
 
 **Good field data are not automatically reusable data.** Others can only reuse observations if they know what each field means, which unit was used and whether an empty cell means "zero" or "not recorded" ([Roche et al., 2015](https://doi.org/10.1371/journal.pbio.1002295); [Jantzen & Vriend, 2026](https://doi.org/10.1016/j.ecoinf.2026.103712)). FAIR stands for findable, accessible, interoperable and reusable. [Background and concept](/guide/overview/).
 
-## How it works
+## How FAIRmorph works
 
 <CardGrid>
   <Card title="1 · Bring your files" icon="document">
-    Import tables as they are. Originals are never changed; checksums show if anything differs.
+    Import your tables as they come from the field. The originals are never changed, and checksums show whether anything differs later.
 
     <Badge text="Demonstrated: CSV" variant="success" /> <Badge text="Planned: Excel, image metadata" variant="note" />
   </Card>
-  <Card title="2 · Answer questions about your data" icon="comment">
-    Instead of writing scripts or configuration files, you answer plain questions about fields, units and missing values. Your answers become versioned decisions.
+  <Card title="2 · Answer questions" icon="comment">
+    You answer questions about fields, units and missing values in the terms of your discipline. FAIRmorph turns your answers into versioned processing rules for you.
 
     <Badge text="Demonstrated: one field" variant="success" /> <Badge text="Planned: every field" variant="note" />
   </Card>
-  <Card title="3 · Get reusable data packages" icon="rocket">
-    FAIRmorph applies your decisions, checks the result, records each step and prepares standard packages: Data Package, Darwin Core Archive, EML, GeoJSON.
+  <Card title="3 · Get data packages" icon="rocket">
+    FAIRmorph applies your decisions, checks the result and records each step. You get your data in the formats your community works with: Data Package, Darwin Core and Humboldt Extension, EML, GeoJSON, RO-Crate.
 
     <Badge text="Partial" variant="caution" />
   </Card>
 </CardGrid>
-
-## A question for you, not for your scripts
-
-<Card title="Column “count” in seal_census.csv" icon="information">
-  Some cells are empty, others contain `0`. What does an empty cell mean?
-
-  - Not counted — the value is unknown
-  - Counted, no animals seen — treat as 0
-  - Not applicable at this site
-
-  Your answer is stored as a versioned decision and reused for every new survey.
-</Card>
-
-*Design concept for the guided dialog <Badge text="Planned" variant="note" />. The demonstrator asks such questions for one field; every RUN refers to the answers it used.*
 
 ![Two workflows for ecological data curation: the conventional workflow relies on scripts, manual configuration and mapping, and repeated cleanup; FAIRmorph's target workflow keeps original data, guides researchers with domain-specific questions to combine, clean, describe and review, and produces understandable, reusable data.](/img/curation-workflows.svg)
 
@@ -108,8 +94,8 @@ FAIRmorph is maintained by Titus Keuler. Code and documentation are written with
 All components are licensed under the Apache License 2.0 and public on [GitHub](https://github.com/fairmorph).
 
 <CardGrid>
-  <LinkCard title="Concept and background" href="/guide/overview/" description="The FAIR data problem, safeguards and traceable decisions." />
-  <LinkCard title="Python Engine" href="/engine/" description="Processing, versioned decisions and verifiable RUNs." />
-  <LinkCard title="Desktop Workbench" href="/workbench/" description="The local desktop app and its current limits." />
-  <LinkCard title="Real-data validation" href="/validations/" description="How the Engine was tested on a public seal census." />
+  <LinkCard title="Concept and background" href="/guide/overview/" description="Why field data are hard to reuse, and what helps." />
+  <LinkCard title="Python Engine" href="/engine/" description="The processing core, with versioned decisions and verifiable runs." />
+  <LinkCard title="Desktop Workbench" href="/workbench/" description="The desktop app researchers work with, and its limits." />
+  <LinkCard title="Tested on real data" href="/validations/" description="FAIRmorph tested on a published Antarctic seal census." />
 </CardGrid>

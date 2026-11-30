@@ -96,14 +96,19 @@ jobs:
             const count = (html.match(/<h1[ >]/gi) || []).length;
             if (count !== 1) throw new Error(file + ' has ' + count + ' H1 elements (expected exactly one)');
           }
-          for (const section of ['engine', 'workbench', 'validations']) {
+          // Each repository's landing page is titled with the repository's name.
+          for (const [section, name] of [['engine', 'Engine'], ['workbench', 'Workbench'], ['validations', 'Validations']]) {
             const page = fs.readFileSync('src/content/docs/' + section + '/index.md', 'utf8');
-            if (!page.includes('title: "Overview"')) throw new Error('Repeated root title in ' + section);
+            if (!page.includes('title: "FAIRmorph ' + name + '"')) throw new Error('Landing page of ' + section + ' is not titled with the repository name');
           }
           const nav = fs.readFileSync('astro.config.mjs', 'utf8');
-          for (const label of ['Project', 'Engine', 'Workbench', 'Validations', 'Specification v0.2']) {
+          for (const label of ['Get started', 'Engine', 'Workbench', 'Specification v0.2']) {
             if (!nav.includes("label: '" + label + "'")) throw new Error('Missing navigation label ' + label);
           }
+          if (!nav.includes("link: '/validations/'")) throw new Error('Navigation does not point to the validations');
+          // Concise navigation: only the main pages, the specification collapsed.
+          const entries = (nav.match(/\b(slug|link): '/g) || []).length;
+          if (entries > 14) throw new Error('Navigation lists ' + entries + ' pages; keep it to the main pages');
           console.log('Single H1 verified on ' + pages.length + ' published HTML pages');
           JS
       - name: Verify prototype notice, cross-links and research references
@@ -121,7 +126,14 @@ jobs:
           for (const phrase of ['Prototype Fund', 'not production-ready', 'link: /guide/prototype-fund/', '/guide/overview/', '/engine/', '/workbench/', '/validations/']) {
             if (!homepage.includes(phrase)) throw new Error('Missing homepage element: ' + phrase);
           }
-          if (homepage.length > 8000) throw new Error('Homepage is too long for a concise entry point');
+          // Count only what readers see: no frontmatter, imports, images, link targets or component markup.
+          const visible = homepage
+            .replace(/^---\n[\s\S]*?\n---\n/, '')
+            .replace(/^import .*$/gm, '')
+            .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+            .replace(/\]\([^)]*\)/g, ']')
+            .replace(/<[^>]+>/g, '');
+          if (visible.length > 9000) throw new Error('Homepage text is too long for a concise entry point (' + visible.length + ' characters)');
           // The two application pages link to each other.
           const fund = fs.readFileSync('src/content/docs/guide/prototype-fund.md', 'utf8');
           const technical = fs.readFileSync('src/content/docs/guide/prototype-fund-technical.md', 'utf8');
@@ -241,7 +253,5 @@ jobs:
             throw new Error('Specification not synced from the Engine');
           }
           const nav = fs.readFileSync('astro.config.mjs', 'utf8');
-          for (const id of ['engine', 'workbench', 'validations', 'spec']) {
-            if (!nav.includes("directory: '" + id + "'")) throw new Error('No dynamic navigation for ' + id);
-          }
+          if (!nav.includes("directory: 'spec'")) throw new Error('No dynamic navigation for the specification');
           JS

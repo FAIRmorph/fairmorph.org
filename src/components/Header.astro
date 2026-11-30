@@ -7,20 +7,6 @@ import { Icon } from '@astrojs/starlight/components';
 // drop-down menu with the same navigation. Other pages keep the sidebar only.
 const { entry, sidebar } = Astro.locals.starlightRoute;
 const isSplash = entry.data.template === 'splash';
-
-// Show the groups collapsed in the menu, except the project pages.
-type Entry = (typeof sidebar)[number];
-const collapse = (entries: Entry[], depth = 0): Entry[] =>
-	entries.map((item) =>
-		item.type === 'group'
-			? {
-					...item,
-					collapsed: !(depth === 0 && item.label === 'Project'),
-					entries: collapse(item.entries, depth + 1),
-				}
-			: item,
-	);
-const menu = collapse(sidebar);
 ---
 
 {
@@ -34,7 +20,7 @@ const menu = collapse(sidebar);
 					<span>Menu</span>
 				</summary>
 				<nav class="panel" aria-label="Main">
-					<SidebarSublist sublist={menu} />
+					<SidebarSublist sublist={sidebar} />
 				</nav>
 			</details>
 		</div>
