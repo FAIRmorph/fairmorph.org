@@ -3,7 +3,15 @@ name: Check FAIRmorph documentation integration
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
+
+# Pull requests: a newer push replaces the running check. Pushes to main: one run per
+# commit, never cancelled, so every commit on main carries its own result.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -145,10 +153,10 @@ jobs:
             if (!concept.includes(doi)) throw new Error('Missing research reference: ' + doi);
           }
           if (concept.length > 11000) throw new Error('Concept page should stay focused and link to detailed evidence');
-          // Internal precursor document numbers must not appear in published docs.
+          // Old internal document numbers must not appear in published docs.
           const walk = (dir) => fs.readdirSync(dir, {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : /[.]mdx?$/.test(e.name) ? [dir + '/' + e.name] : []);
           for (const file of walk('src/content/docs')) {
-            if (/v0[.]1[23]\b/i.test(fs.readFileSync(file, 'utf8'))) throw new Error('Internal framework number leaked: ' + file);
+            if (/v0[.]1[23]\b/i.test(fs.readFileSync(file, 'utf8'))) throw new Error('Internal document number leaked: ' + file);
           }
           console.log('Prototype notice, cross-links and research references verified');
           JS
@@ -256,3 +264,19 @@ jobs:
           const nav = fs.readFileSync('astro.config.mjs', 'utf8');
           if (!nav.includes("directory: 'spec'")) throw new Error('No dynamic navigation for the specification');
           JS
+
+  required:
+    # The one check the ruleset of main requires: it passes only when every job above passed.
+    name: required
+    if: always()
+    needs: [build-and-verify]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = "success" ] || exit 1
+          done
