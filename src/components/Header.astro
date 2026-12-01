@@ -7,6 +7,8 @@ import { Icon } from '@astrojs/starlight/components';
 // drop-down menu with the same navigation. Other pages keep the sidebar only.
 const { entry, sidebar } = Astro.locals.starlightRoute;
 const isSplash = entry.data.template === 'splash';
+// The header is in English; on a German page it says so (WCAG 3.1.2).
+const lang = Astro.locals.starlightRoute.lang === 'en' ? undefined : 'en';
 ---
 
 {
@@ -25,7 +27,7 @@ const isSplash = entry.data.template === 'splash';
 			</details>
 		</div>
 	) : (
-		<Default />
+		<div lang={lang} class="contents"><Default /></div>
 	)
 }
 
@@ -45,6 +47,9 @@ const isSplash = entry.data.template === 'splash';
 </script>
 
 <style>
+	.contents {
+		display: contents;
+	}
 	.home-header {
 		display: flex;
 		align-items: center;

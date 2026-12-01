@@ -4,7 +4,7 @@ description: Wie die Website fairmorph.org mit personenbezogenen Daten umgeht.
 pagefind: false
 ---
 
-*This privacy notice follows German and European law and is therefore in German.*
+<p lang="en"><em>This privacy notice follows German and European law and is therefore in German.</em></p>
 
 ## Kurz gesagt
 

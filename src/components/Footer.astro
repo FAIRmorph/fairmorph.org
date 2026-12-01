@@ -1,13 +1,19 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+
+// The footer is in English; on a German page it says so (WCAG 3.1.2). The two
+// legal pages are German and so are their names.
+const lang = Astro.locals.starlightRoute.lang === 'en' ? undefined : 'en';
 ---
 
-<Default />
-<nav class="legal" aria-label="Legal">
-	<a href="/impressum/">Impressum</a>
-	<a href="/datenschutz/">Datenschutzerklärung</a>
-	<a href="/accessibility/">Accessibility</a>
-</nav>
+<div lang={lang} class="contents">
+	<Default />
+	<nav class="legal" aria-label="Legal">
+		<a href="/impressum/" lang="de" hreflang="de">Impressum</a>
+		<a href="/datenschutz/" lang="de" hreflang="de">Datenschutzerklärung</a>
+		<a href="/accessibility/" hreflang={lang}>Accessibility</a>
+	</nav>
+</div>
 
 <script>
 	// Code blocks, tables and formulas that scroll sideways can be reached with the
@@ -32,6 +38,9 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 </script>
 
 <style>
+	.contents {
+		display: contents;
+	}
 	.legal {
 		display: flex;
 		flex-wrap: wrap;
