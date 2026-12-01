@@ -1,6 +1,6 @@
 # FAIRmorph.org — Documentation Portal
 
-[![Docs check on main](https://github.com/FAIRmorph/fairmorph.org/actions/workflows/check-docs.yml/badge.svg?branch=main&event=push)](https://github.com/FAIRmorph/fairmorph.org/actions/workflows/check-docs.yml?query=branch%3Amain+event%3Apush)
+[![CI on main](https://github.com/FAIRmorph/fairmorph.org/actions/workflows/check-docs.yml/badge.svg?branch=main&event=push)](https://github.com/FAIRmorph/fairmorph.org/actions/workflows/check-docs.yml?query=branch%3Amain+event%3Apush)
 
 > **Applying to Germany’s Prototype Fund? [Start with FAIRmorph’s concrete application overview, PoC evidence and six-month development plan](https://www.fairmorph.org/guide/prototype-fund/) (in German).** The prototype was developed solely for this application; no grant, selection or official endorsement is claimed. The [detailed technical evidence](https://www.fairmorph.org/guide/prototype-fund-technical/) is available separately.
 
@@ -26,7 +26,7 @@ The portal always publishes the current documentation of the upstream repositori
 4. Removed upstream Markdown disappears on the next build.
 5. GitHub Actions rebuilds and deploys on portal `main` pushes, manual workflow dispatch and `repository_dispatch` events (`code-updated`, `docs-updated`). The source repositories send `code-updated` after a push to `main` that changes Markdown, the Workbench also after a release; they use the FAIRmorph documentation GitHub App, which may dispatch only to this repository. There is no polling and no personal access token.
 
-Build failures are visible in [Actions](https://github.com/FAIRmorph/fairmorph.org/actions/workflows/deploy-docs.yml) and must be fixed rather than silently publishing old docs. For an immediate manual refresh use **Actions → Deploy FAIRmorph documentation → Run workflow**. On every trigger, the portal fetches the latest Markdown from **all four** upstream `main` branches.
+Build failures are visible in [Actions](https://github.com/FAIRmorph/fairmorph.org/actions/workflows/deploy-docs.yml) and must be fixed rather than silently publishing old docs. For an immediate manual refresh use **Actions → Deploy → Run workflow**. On every trigger, the portal fetches the latest Markdown from **all four** upstream `main` branches.
 
 ## Local development
 
