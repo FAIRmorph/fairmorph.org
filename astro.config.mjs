@@ -4,6 +4,7 @@ import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeLinkLang from './src/i18n/rehype-link-lang.mjs';
+import cspInlineHashes from './src/csp-inline-hashes.mjs';
 
 export default defineConfig({
   site: 'https://www.fairmorph.org',
@@ -17,7 +18,29 @@ export default defineConfig({
     }),
   },
 
+  // Content Security Policy as a <meta> element in every page; GitHub Pages sets no
+  // headers of its own. Astro adds the hashes of the inline scripts. Inline style
+  // attributes (KaTeX, Starlight) need 'unsafe-inline' for styles, and the search
+  // (Pagefind) runs WebAssembly. Starlight's inline scripts are hashed after the
+  // build (src/csp-inline-hashes.mjs). The CI badges of the mirrored READMEs come
+  // from github.com; KaTeX's stylesheet embeds a font as a data: URL.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: https://github.com",
+        "font-src 'self' data:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
+      scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'"] },
+      styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
+    },
+  },
+
   integrations: [
+    cspInlineHashes(),
     starlight({
       title: 'FAIRmorph',
       description: 'Open-source desktop software that guides ecological researchers from raw field data to documented, checked and reusable data packages.',
@@ -26,6 +49,8 @@ export default defineConfig({
       },
       // The image shown when a page is shared; Starlight sets the other Open Graph tags.
       head: [
+        // Links to other sites send only the origin (no path) of the page they come from.
+        { tag: 'meta', attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' } },
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://www.fairmorph.org/og-image.png' } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
