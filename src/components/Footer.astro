@@ -6,7 +6,30 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 <nav class="legal" aria-label="Legal">
 	<a href="/impressum/">Impressum</a>
 	<a href="/datenschutz/">Datenschutzerklärung</a>
+	<a href="/accessibility/">Accessibility</a>
 </nav>
+
+<script>
+	// Code blocks, tables and formulas that scroll sideways can be reached with the
+	// keyboard and scrolled with the arrow keys (WCAG 2.1.1). Only elements that
+	// actually overflow get a tab stop; the check runs again when the width changes.
+	const scrollables = 'main pre, main table, main .katex-display';
+	let pending = false;
+	function updateTabStops() {
+		pending = false;
+		for (const el of document.querySelectorAll<HTMLElement>(scrollables)) {
+			if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
+			else el.removeAttribute('tabindex');
+		}
+	}
+	updateTabStops();
+	window.addEventListener('resize', () => {
+		if (!pending) {
+			pending = true;
+			requestAnimationFrame(updateTabStops);
+		}
+	});
+</script>
 
 <style>
 	.legal {

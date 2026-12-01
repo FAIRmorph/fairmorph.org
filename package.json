@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:a11y": "node scripts/check-accessibility.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -22,7 +23,9 @@
     "sharp": "^0.35.3"
   },
   "devDependencies": {
-    "fs-extra": "^11.4.1"
+    "axe-core": "^4.14.1",
+    "fs-extra": "^11.4.1",
+    "playwright-core": "^1.65.2"
   },
   "overrides": {
     "katex": "$katex"

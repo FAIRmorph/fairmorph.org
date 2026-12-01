@@ -60,7 +60,7 @@ Generated sections are neither edited by hand nor committed; a mistake in them i
 
 ## Checks
 
-[CI](.github/workflows/check-docs.yml) fetches the current documentation and builds the whole website on every pull request and every push to `main`; [Deploy](.github/workflows/deploy-docs.yml) builds the same content before publishing it. A failed fetch or a missing README fails the build, so no section is skipped and no old documentation is published silently.
+[CI](.github/workflows/check-docs.yml) fetches the current documentation and builds the whole website on every pull request and every push to `main`; [Deploy](.github/workflows/deploy-docs.yml) builds the same content before publishing it. A failed fetch or a missing README fails the build, so no section is skipped and no old documentation is published silently. CI also checks every page with axe-core against the WCAG 2.2 AA rules (`npm run check:a11y` after a build; it uses the installed Google Chrome or `CHROME_PATH`); the [accessibility statement](https://www.fairmorph.org/accessibility/) describes what this covers.
 
 ## How FAIRmorph is developed
 
