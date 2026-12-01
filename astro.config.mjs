@@ -23,6 +23,18 @@ export default defineConfig({
       logo: {
         src: './src/assets/logo.png',
       },
+      // The image shown when a page is shared; Starlight sets the other Open Graph tags.
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://www.fairmorph.org/og-image.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'FAIRmorph – Guided FAIR data preparation for ecology' } },
+      ],
+      // The theme's own focus ring on code blocks is too faint (WCAG 1.4.11); the
+      // accent colour has enough contrast in both themes.
+      expressiveCode: {
+        styleOverrides: { focusBorder: 'var(--sl-color-text-accent)' },
+      },
       components: {
         Header: './src/components/Header.astro',
         Footer: './src/components/Footer.astro',

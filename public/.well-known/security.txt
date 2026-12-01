@@ -1,0 +1,5 @@
+Contact: mailto:contact@fairmorph.org
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, de
+Canonical: https://www.fairmorph.org/.well-known/security.txt
+Policy: https://github.com/FAIRmorph/.github/blob/main/SECURITY.md
