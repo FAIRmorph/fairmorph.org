@@ -58,7 +58,8 @@ const findings = [];
 let excepted = 0;
 for (const [width, viewport] of Object.entries(VIEWPORTS)) {
   for (const theme of THEMES) {
-    const context = await browser.newContext({ viewport, colorScheme: theme });
+    // bypassCSP: axe is injected as an inline script, which the site's CSP blocks.
+    const context = await browser.newContext({ viewport, colorScheme: theme, bypassCSP: true });
     await context.addInitScript((value) => localStorage.setItem('starlight-theme', value), theme);
     const page = await context.newPage();
     for (const route of pages) {
