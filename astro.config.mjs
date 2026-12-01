@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeLinkLang from './src/i18n/rehype-link-lang.mjs';
 
 export default defineConfig({
   site: 'https://www.fairmorph.org',
@@ -12,7 +13,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeKatex, rehypeLinkLang],
     }),
   },
 
@@ -38,7 +39,10 @@ export default defineConfig({
       components: {
         Header: './src/components/Header.astro',
         Footer: './src/components/Footer.astro',
+        Sidebar: './src/components/Sidebar.astro',
       },
+      // German pages: page language and the strings of the page itself (src/i18n/german-pages.mjs).
+      routeMiddleware: './src/routeData.ts',
       customCss: [
         'katex/dist/katex.min.css',
         './src/styles/custom.css',
@@ -56,7 +60,7 @@ export default defineConfig({
         {
           label: 'Get started',
           items: [
-            { label: 'Prototype Fund (DE)', slug: 'guide/prototype-fund' },
+            { label: 'Prototype Fund (DE)', slug: 'guide/prototype-fund', attrs: { hreflang: 'de' } },
             { label: 'Concept and background', slug: 'guide/overview' },
             { label: 'Try the demonstrator', slug: 'guide/try-the-demonstrator' },
             { label: 'Installation', slug: 'guide/installation' },

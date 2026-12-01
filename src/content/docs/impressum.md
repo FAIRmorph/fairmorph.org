@@ -4,7 +4,7 @@ description: Anbieterkennzeichnung der Website fairmorph.org.
 pagefind: false
 ---
 
-*This legal notice follows German law and is therefore in German.*
+<p lang="en"><em>This legal notice follows German law and is therefore in German.</em></p>
 
 ## Angaben gemäß § 5 DDG
 
