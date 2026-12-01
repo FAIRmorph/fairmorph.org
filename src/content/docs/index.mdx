@@ -89,7 +89,9 @@ Usability tests with ecological researchers and a second, independent dataset ar
 
 ## How FAIRmorph is developed
 
-FAIRmorph is maintained by Titus Keuler. Code and documentation are written with [AI assistance (Claude)](https://github.com/FAIRmorph/.github/blob/main/AI_POLICY.md); every change is reviewed and released by the maintainer. Scientific semantics — field meanings, zero versus missing, mappings — are always decided by people. FAIRmorph itself does not use AI to interpret your data.
+FAIRmorph is maintained by Titus Keuler. Code and documentation are written with [AI assistance (Claude)](https://github.com/FAIRmorph/.github/blob/main/AI_POLICY.md) and reviewed and released by the maintainer. Scientific semantics — field meanings, zero versus missing, mappings — are always decided by people. FAIRmorph itself does not use AI to interpret your data.
+
+Every pull request and every push to `main` runs the full tests of its repository, and a change reaches `main` only when they pass. Only follow-up updates — the Engine commit the Workbench and Validations test with, the shared workflows — and minor dependency updates merge without the maintainer's release, under [fixed rules](https://github.com/FAIRmorph/.github/blob/main/AI_POLICY.md#automated-updates), also only when every check passes. Each repository's README shows the result of its latest run on `main`; a release keeps the test reports of its commit as attested files. What the tests cover and what they do not is stated in the [specification](/spec/09-quality-and-evidence/).
 
 All components are licensed under the Apache License 2.0 and public on [GitHub](https://github.com/fairmorph).
 
