@@ -1,4 +1,4 @@
-name: Deploy FAIRmorph documentation
+name: Deploy
 
 on:
   push:
@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   deploy:
+    name: Build and deploy the website
     runs-on: ubuntu-latest
     permissions:
       contents: read
