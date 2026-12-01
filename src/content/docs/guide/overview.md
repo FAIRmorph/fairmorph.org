@@ -55,11 +55,14 @@ A revised definition never silently changes the original observations or an earl
 - **Monitoring and citizen-science projects** that process new observations regularly with the same rules.
 - **Research data stewards and developers** who embed the Engine in their own workflows via command line or Python.
 
-## Three components
+## How the parts fit together
 
-- **[Engine](/engine/)** — the Python core: imports, transformations, versioned decisions and verifiable runs. Usable on its own on Linux, Windows and macOS.
-- **[Workbench](/workbench/)** — the desktop app (Svelte, Tauri) on top of the Engine, for Windows and Linux. A macOS desktop app is not part of the MVP.
-- **[Validations](/validations/)** — an independent, reproducible test of the Engine with a public Antarctic seal census. Integrity and content checks pass.
+FAIRmorph consists of three components and a specification, each in its own public repository:
+
+- **[Engine](/engine/)** ([repository](https://github.com/FAIRmorph/fairmorph-engine)) — the Python core: imports, transformations, versioned decisions and verifiable runs. Usable on its own on Linux, Windows and macOS.
+- **[Workbench](/workbench/)** ([repository](https://github.com/FAIRmorph/fairmorph-workbench)) — the desktop app (Svelte, Tauri) on top of the Engine, for Windows and Linux. It bundles one tested Engine commit. A macOS desktop app is not part of the MVP.
+- **[Validations](/validations/)** ([repository](https://github.com/FAIRmorph/fairmorph-validations)) — an independent, reproducible test of the Engine with a public Antarctic seal census. Integrity and content checks pass. Its files are also the Workbench's built-in example.
+- **[Specification](/spec/)** ([repository](https://github.com/FAIRmorph/fairmorph-specification)) — what FAIRmorph does and guarantees, and the reference for the components and their tests.
 
 Architecture, standards and the role of Frictionless are described on the [technical page (German)](/guide/prototype-fund-technical/).
 

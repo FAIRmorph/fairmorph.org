@@ -101,4 +101,4 @@ Selbst ausprobieren: [Demonstrator in etwa zehn Minuten](/guide/try-the-demonstr
 
 ## Open Source und Qualität
 
-Alle Bestandteile – Engine, Workbench, Validierungen und diese Website – stehen unter der **Apache-Lizenz 2.0**. Automatisierte Tests laufen bei jedem Pull Request in GitHub Actions. Quellcode, Tests, Installationsanleitungen und Datenverträge: [Engine](https://github.com/FAIRmorph/fairmorph-engine), [Workbench](https://github.com/FAIRmorph/fairmorph-workbench), [Validierungen](https://github.com/FAIRmorph/fairmorph-validations).
+Alle Bestandteile – Engine, Workbench, Validierungen und diese Website – stehen unter der **Apache-Lizenz 2.0**. Automatisierte Tests laufen bei jedem Pull Request und jedem Push auf `main` in GitHub Actions; eine Änderung erreicht `main` nur, wenn sie bestehen. Quellcode, Tests, Installationsanleitungen und Datenverträge: [Engine](https://github.com/FAIRmorph/fairmorph-engine), [Workbench](https://github.com/FAIRmorph/fairmorph-workbench), [Validierungen](https://github.com/FAIRmorph/fairmorph-validations).
