@@ -29,4 +29,4 @@ Ein Teil der Seiten wird bei jeder Veröffentlichung automatisch aus den öffent
 
 ## Datenschutz
 
-Wie diese Website mit personenbezogenen Daten umgeht, beschreibt die [Datenschutzerklärung](/datenschutz/).
+Wie diese Website mit personenbezogenen Daten umgeht, beschreiben die [Datenschutzhinweise](/datenschutz/).

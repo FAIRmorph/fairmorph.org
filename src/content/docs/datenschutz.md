@@ -1,5 +1,5 @@
 ---
-title: Datenschutzerklärung
+title: Datenschutzhinweise
 description: Wie die Website fairmorph.org mit personenbezogenen Daten umgeht.
 pagefind: false
 ---
@@ -57,7 +57,7 @@ Die Website verlinkt auf andere Angebote, etwa die Repositorien und Releases auf
 
 ## Die FAIRmorph-Software
 
-Diese Erklärung betrifft die Website. Die FAIRmorph-Software (Workbench und Engine) arbeitet lokal und offline: Sie braucht kein Konto, sendet keine Nutzungsdaten (keine Telemetrie) und sucht nicht selbst nach Updates. Ihre Forschungsdaten verlassen Ihren Rechner nur, wenn Sie selbst sie weitergeben. Downloads aus den GitHub-Releases unterliegen der Datenschutzerklärung von GitHub.
+Diese Hinweise betreffen die Website. Die FAIRmorph-Software (Workbench und Engine) arbeitet lokal und offline: Sie braucht kein Konto, sendet keine Nutzungsdaten (keine Telemetrie) und sucht nicht selbst nach Updates. Ihre Forschungsdaten verlassen Ihren Rechner nur, wenn Sie selbst sie weitergeben. Downloads aus den GitHub-Releases unterliegen der Datenschutzerklärung von GitHub.
 
 ## Ihre Rechte
 
